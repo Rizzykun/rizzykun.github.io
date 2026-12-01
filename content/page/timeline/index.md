@@ -22,7 +22,7 @@ so they may be off by a few weeks.
 | Date | Event | Result |
 |---|---|---|
 | 25–26 Nov 2026 | **NEXSEC 2026 — Capture The Flag Competition** | 🏆 Champion (university category) · RM3,000 |
-| Nov 2026 | **iHack 2026 — Capture The Flag Competition** | 🏆 Champion (1st place) |
+| 17–18 Nov 2026 | **iHack 2026 — Capture The Flag (Attack & Defense)** | 🏆 Champion · RM6,000 |
 | Sep 2026 * | **Sunway CTF 2026** | 6th place (5th Runner Up) · RM700 |
 | Aug 2026 * | **Agentic AI-Driven CTF 2026** | 6th place |
 | Jan 2026 * | **Taming iCTF F8 — Grand Finale** | Grand Finale qualifier |
@@ -50,13 +50,23 @@ Covered by Bernama:
 [English](https://www.bernama.com/en/general/news.php?id=2640024) ·
 [Bahasa Melayu](https://www.bernama.com/bm/am/news.php?id=2640010)
 
-### iHack 2026 — Capture The Flag Competition
+![NEXSEC 2026 prize-giving: Perisai+ holding the RM3,000 winner's board. Photo: Aizat Zainal / MalaysiaGazette](competition__nexsec-2026__01.webp)
+![Perisai+ speaking to the press after the win. Photo: Aizat Zainal / MalaysiaGazette](competition__nexsec-2026__02.webp)
 
-*Nov 2026 · 🏆 Champion (1st place)*
+*Photos: Aizat Zainal / [MalaysiaGazette](https://malaysiagazette.com/), from
+"NEXSEC2026: UIAM juara CTF, tebus kekalahan edisi lalu".*
+
+### iHack 2026 — Capture The Flag (Attack & Defense)
+
+*17–18 Nov 2026 · 🏆 Champion · RM6,000*
 
 Organised by the Faculty of Computer and Mathematical Sciences (FSKM), Universiti
-Teknologi MARA (UiTM) Shah Alam: an online jeopardy qualifier, then the main event in
-November.
+Teknologi MARA (UiTM) Shah Alam, with Sapura and Velum. An online jeopardy qualifier
+led to an Attack & Defense final, where every team defends its own services while
+attacking everyone else's. Champion, a year after my first Attack & Defense round
+(IBOH 2025) finished 9th.
+
+![Team with the iHack 2026 champion cheque, RM6,000, Attack & Defense](competition__ihack-2026__01.png)
 
 ### Sunway CTF 2026
 
