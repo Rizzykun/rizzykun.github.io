@@ -1,5 +1,7 @@
 name: Deploy to Github Pages
 
+# Every push to master builds the site and publishes it to gh-pages.
+# Pull requests into master only build, so they can be checked before merging.
 on:
     push:
         branches: [master]
@@ -36,13 +38,19 @@ jobs:
             - name: Setup Hugo
               uses: peaceiris/actions-hugo@v2
               with:
-                  hugo-version: "latest"
+                  # Pinned: "latest" broke the build when Hugo 0.171 started
+                  # requiring Dart Sass. Bump deliberately after testing locally.
+                  hugo-version: "0.164.0"
                   extended: true
 
             - name: Build
               run: hugo --minify --gc
 
+            # Pull requests build only. Without this guard a PR would publish
+            # its own build to gh-pages, so the live site would change before
+            # anything was reviewed or merged.
             - name: Deploy 🚀
+              if: github.event_name == 'push' && github.ref == 'refs/heads/master'
               uses: JamesIves/github-pages-deploy-action@v4
               with:
                   branch: gh-pages

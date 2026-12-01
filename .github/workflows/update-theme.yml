@@ -23,7 +23,8 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v2
         with:
-          hugo-version: 0.123.8
+          # Keep in step with deploy.yml
+          hugo-version: 0.164.0
           extended: true
 
       - name: Update theme
