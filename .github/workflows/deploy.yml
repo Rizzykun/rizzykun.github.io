@@ -1,11 +1,10 @@
 name: Deploy to Github Pages
 
-# TEMPORARY: the live site is being served from the `redesign` branch so it
-# can be seen at the real URL before merging. To go back to normal, change
-# `redesign` to `master` in BOTH places below (here and the deploy guard).
+# Every push to master builds the site and publishes it to gh-pages.
+# Pull requests into master only build, so they can be checked before merging.
 on:
     push:
-        branches: [redesign]
+        branches: [master]
     pull_request:
         branches: [master]
 
@@ -49,7 +48,7 @@ jobs:
             # its own build to gh-pages, so the live site would change before
             # anything was reviewed or merged.
             - name: Deploy 🚀
-              if: github.event_name == 'push' && github.ref == 'refs/heads/redesign'
+              if: github.event_name == 'push' && github.ref == 'refs/heads/master'
               uses: JamesIves/github-pages-deploy-action@v4
               with:
                   branch: gh-pages

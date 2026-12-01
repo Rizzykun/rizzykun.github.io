@@ -1,73 +1,62 @@
-<img align="right" width="150" alt="logo" src="https://user-images.githubusercontent.com/5889006/190859553-5b229b4f-c476-4cbd-928f-890f5265ca4c.png">
+# rizzykun.github.io
 
-# Hugo Theme Stack Starter Template
+Source for **[rizzykun.github.io](https://rizzykun.github.io)**, the CTF write-ups,
+security projects and competition record of **Muhammad Afiq Danial bin Mohd Bacho**
+(Rizzykun), a Computer Science student at IIUM specialising in network and
+cybersecurity.
 
-This is a quick start template for [Hugo theme Stack](https://github.com/CaiJimmy/hugo-theme-stack). It uses [Hugo modules](https://gohugo.io/hugo-modules/) feature to load the theme.
+## What's on the site
 
-It comes with a basic theme structure and configuration. GitHub action has been set up to deploy the theme to a public GitHub page automatically. Also, there's a cron job to update the theme automatically everyday.
+| Section | What it holds |
+|---|---|
+| [Writeups](https://rizzykun.github.io/writeups/) | CTF solutions, mostly forensics and OSINT, published after each CTF ends |
+| [Projects](https://rizzykun.github.io/projects/) | Longer builds, including [LogHunt](https://github.com/Rizzykun/LogHunt) and a context-aware IDPS for web servers |
+| [Track Record](https://rizzykun.github.io/timeline/) | Competitions and results, certifications, talks and community work |
+| [Toolbox](https://rizzykun.github.io/toolbox/) | The tools used across the write-ups |
+| [About](https://rizzykun.github.io/about/) | Who runs the site and why |
 
-## Get started
+Highlights: **champion at iHack 2026 and NEXSEC 2026**, and 3rd nationally at
+MCMC's NEXSEC 2025 Intervarsity Cyber Forensic Challenge.
 
-1. Click *Use this template*, and create your repository as `<username>.github.io` on GitHub.
-![Step 1](https://user-images.githubusercontent.com/5889006/156916624-20b2a784-f3a9-4718-aa5f-ce2a436b241f.png)
+## Built with
 
-2. Once the repository is created, create a GitHub codespace associated with it.
-![Create codespace](https://user-images.githubusercontent.com/5889006/156916672-43b7b6e9-4ffb-4704-b4ba-d5ca40ffcae7.png)
+- [Hugo](https://gohugo.io/) (extended), with the
+  [Stack](https://github.com/CaiJimmy/hugo-theme-stack) theme loaded as a Hugo module
+- GitHub Actions: every push to `master` builds the site and publishes it to the
+  `gh-pages` branch, which GitHub Pages serves
 
-3. And voila! You're ready to go. The codespace has been configured with the latest version of Hugo extended, just run `hugo server` in the terminal and see your new site in action.
+## Run it locally
 
-4. Check `config` folder for the configuration files. You can edit them to suit your needs. Make sure to update the `baseurl` property in `config/_default/config.toml` to your site's URL.
-
-5. Open Settings -> Pages. Change the build branch from `master` to `gh-pages`.
-![Build](https://github.com/namanh11611/hugo-theme-stack-starter/assets/16586200/12c763cd-bead-4923-b610-8788f388fcb5)
-
-6. Once you're done editing the site, just commit it and push it. GitHub action will deploy the site automatically to GitHub page asociated with the repository.
-![GitHub action](https://user-images.githubusercontent.com/5889006/156916881-90b8bb9b-1925-4e60-9d7a-8026cda729bf.png)
-
----
-
-In case you don't want to use GitHub codespace, you can also run this template in your local machine. **You need to install Git, Go and Hugo extended locally.**
-
-## Update theme manually
-
-Run:
+Requires Hugo extended and Go.
 
 ```bash
-hugo mod get -u github.com/CaiJimmy/hugo-theme-stack/v3
-hugo mod tidy
+git clone https://github.com/Rizzykun/rizzykun.github.io.git
+cd rizzykun.github.io
+hugo server
 ```
 
-> This starter template has been configured with `v3` version of theme. Due to the limitation of Go module, once the `v4` or up version of theme is released, you need to update the theme manually. (Modifying `config/module.toml` file)
+Then open <http://localhost:1313>.
 
-## Deploy to another static page hostings
-
-If you want to build this site using another static page hosting, you need to make sure they have Go installed in the machine. 
-
-<details>
-  <summary>Vercel</summary>
-  
-You need to overwrite build command to install manually Go:
+## Repository layout
 
 ```
-amazon-linux-extras install golang1.11 && hugo --gc --minify
+content/writeups/   CTF write-ups, one folder per challenge (page bundles with images)
+content/projects/   project pages
+content/page/       About, Track Record, Toolbox and Search
+config/_default/    site configuration (menus, theme parameters, licence)
+assets/  static/    images, styles and files served as-is
 ```
 
-![](https://user-images.githubusercontent.com/5889006/156917172-01e4d418-3469-4ffb-97e4-a905d28b8424.png)
+## Licence
 
-If you are using Node.js 20, you need to overwrite the install command to install manually Go:
+- **Code and configuration:** MIT. See [LICENSE](LICENSE). The site is built from
+  Jimmy Cai's Hugo Theme Stack starter, whose MIT notice is kept there.
+- **Written content** (write-ups, project pages, images in `content/`):
+  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), as shown in
+  each page's footer. You may share and adapt it for non-commercial use with credit
+  and under the same licence.
 
-```
-dnf install -y golang
-```
+## Contact
 
-![image](https://github.com/zhi-yi-huang/hugo-theme-stack-starter/assets/83860323/777c1109-dfc8-4893-9db7-1305ec027cf5)
-
-
-Make sure also to specify Hugo version in the environment variable `HUGO_VERSION` (Use the latest version of Hugo extended):
-
-![Environment variable](https://user-images.githubusercontent.com/5889006/156917212-afb7c70d-ab85-480f-8288-b15781a462c0.png)
-</details>
-
-git add .
-git commit -m "sibersiaga content added"
-git push origin master --force
+[LinkedIn](https://www.linkedin.com/in/muhammad-afiq-danial-bin-mohd-bacho-01b177271/) ·
+[GitHub](https://github.com/Rizzykun)

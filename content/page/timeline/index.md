@@ -21,6 +21,8 @@ so they may be off by a few weeks.
 
 | Date | Event | Result |
 |---|---|---|
+| 2026 | **iHack 2026 — Capture The Flag Competition** | 🏆 Champion (1st place) |
+| 2026 | **NEXSEC 2026 — Capture The Flag Competition** | 🏆 Champion (1st place) |
 | Sep 2026 * | **Sunway CTF 2026** | 6th place (5th Runner Up) · RM700 |
 | Aug 2026 * | **Agentic AI-Driven CTF 2026** | 6th place |
 | Jan 2026 * | **Taming iCTF F8 — Grand Finale** | Grand Finale qualifier |
@@ -152,7 +154,7 @@ Solved two challenges; just outside the top-25 cutoff for the final round.
 
 ## Certifications and training
 
-- **HTB CPTS — Certified Penetration Testing Specialist (in progress)** — Jul 2026 *. Approximately 45% through the track as of July 2026
+- **HTB CPTS — Certified Penetration Testing Specialist** — 2026. All course modules completed; exam not yet taken
 - **CCNA: Enterprise Networking, Security, and Automation** — Feb 2026 *
 - **HTB Academy modules** — Jul 2025 *. Linux Fundamentals and others — directory navigation through container creation
 

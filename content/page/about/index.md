@@ -43,9 +43,9 @@ By writing everything down, I can track my progress and maybe even help another 
 
 ## 🏁 Competitions so far
 
-Thirteen and counting, from ICECTF in April 2025 to Sunway CTF in September
-2026 — including finals at NEXSEC, iGOH, IBOH and Siber Siaga. The full record,
-with results, certifications and talks, is on the
+Fifteen and counting since ICECTF in April 2025 — including **two championships in
+2026, at iHack 2026 and NEXSEC 2026**, and finals at NEXSEC, iGOH, IBOH and Siber
+Siaga. The full record, with results, certifications and talks, is on the
 [Track Record](/timeline/) page.
 
 

@@ -12,36 +12,70 @@ tags:
 draft: false
 ---
 
-# Securinets CTF 2025 OSINT
+## The challenge
 
-![Screenshot 1](img-01.png)
+**G4M3** (OSINT, 443 points, 51 solves):
 
-So, I quickly want to know, who Edmund is and I acquire that he is a game developer since 2000 era. 
+> Way back in the day, popular game developer Edmund McMillen was impressed by a
+> speedrun of one of his games. Find the name of the game, the website where the
+> speedrun was hosted, the rating of the speedrun video, and the email address the
+> developer invited the speedrunner to send his full name to.
 
-![Screenshot 2](img-02.png)
+Flag format: `Securinets{game_site_rating_email}`.
 
-So I asked chatgpt, what are famous website for game developer & speedrunner in the year 2000 , I go to each website and search his name.
+![The G4M3 challenge card](img-01.png)
 
-![Screenshot 3](img-03.png)
+## Approach
 
-I found his acc
+**1. Pin down the era.** A search for Edmund McMillen's games shows the famous ones
+(*Super Meat Boy*, *The Binding of Isaac*) but goes back to *Gish* in 2004. "Way back in
+the day" points at that early period, so the evidence probably lives on sites that were
+big for indie and Flash games then.
 
-![Screenshot 4](img-04.png)
+![Edmund McMillen's game list, going back to Gish (2004)](img-02.png)
 
-Then, I try to search “speed”  in post section of his account
+**2. Find where he posted.** I listed the main indie, Flash and speedrunning
+communities of the early 2000s (I used ChatGPT to brainstorm the list), then searched
+each one for his name. On **Newgrounds**, a user search for "Edmund McMillen" turns up
+the account **Bluebaby**, his long-standing handle.
 
-![Screenshot 5](img-05.png)
+![Newgrounds user search: the Bluebaby account](img-03.png)
+![The Bluebaby profile: Edmund McMillen, joined Newgrounds in 2001](img-04.png)
 
-I found few related post.
+**3. Search his posts, not the whole site.** Newgrounds lets you search the forums by
+author, so I searched Bluebaby's posts for "speed". Two hits, and one is exactly what
+the challenge describes: **"Gish Speed Run"**, posted 7 August 2005.
 
-![Screenshot 6](img-06.png)
+![Forum search of Bluebaby's posts for "speed"](img-05.png)
 
-I believe the link mention is the website of the speedrun.
+**4. Read the post.** Signed "-Edmund", it says a speed run of a player beating *Gish*
+in under 20 minutes "is now up on **gametrailers.com**", with a link to the video.
+That gives the **game** and the **site**.
 
-[http://gametrailers.com/gamepage.php?id=2057](http://gametrailers.com/gamepage.php?id=2057)
+![Edmund's "Gish Speed Run" post pointing to gametrailers.com](img-06.png)
 
-So, I try to open the link.
+**5. Recover a dead page.** The link
+(`http://gametrailers.com/gamepage.php?id=2057`) no longer works. The Wayback Machine
+has 30 captures of it between 2005 and 2021. The archived page is GameTrailers' entry
+for *Gish* (Chronic Logic, 2004), and its Official Media list includes **"Speed Run"**
+with a rating of **6.7**.
 
-But, when I try to open the link, the page is invalid, so I try wayback
+![Wayback Machine capture of the GameTrailers Gish page: Speed Run rated 6.7](img-07.png)
 
-![Screenshot 7](img-07.png)
+## Result
+
+| Flag part | Answer | Source |
+|---|---|---|
+| Game | Gish | Edmund's Newgrounds post |
+| Site | gametrailers.com | Edmund's Newgrounds post |
+| Rating | 6.7 | Archived GameTrailers page |
+| Email | — | The last piece, from the developer's invitation to the speedrunner |
+
+## Takeaways
+
+- Old usernames are the key to old OSINT: once "Edmund McMillen" became "Bluebaby",
+  the rest was searchable.
+- Search by author when a site allows it. A site-wide search would have buried the
+  2005 post.
+- A dead link is a lead, not a dead end: the Wayback Machine kept the rating that the
+  live web lost.
