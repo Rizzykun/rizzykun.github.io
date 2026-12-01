@@ -21,8 +21,8 @@ so they may be off by a few weeks.
 
 | Date | Event | Result |
 |---|---|---|
-| 2026 | **iHack 2026 — Capture The Flag Competition** | 🏆 Champion (1st place) |
-| 2026 | **NEXSEC 2026 — Capture The Flag Competition** | 🏆 Champion (1st place) |
+| 25–26 Nov 2026 | **NEXSEC 2026 — Capture The Flag Competition** | 🏆 Champion (university category) · RM3,000 |
+| Nov 2026 | **iHack 2026 — Capture The Flag Competition** | 🏆 Champion (1st place) |
 | Sep 2026 * | **Sunway CTF 2026** | 6th place (5th Runner Up) · RM700 |
 | Aug 2026 * | **Agentic AI-Driven CTF 2026** | 6th place |
 | Jan 2026 * | **Taming iCTF F8 — Grand Finale** | Grand Finale qualifier |
@@ -36,6 +36,27 @@ so they may be off by a few weeks.
 | Jul 2025 * | **L3AK CTF 2025** | Solved 'Whitespace' — cracked by only 132 of 1,500+ teams |
 | 12 Apr 2025 | **ICECTF** | Top 10 |
 | 11 Apr 2025 | **UMCS CTF 2025** | ~40th place |
+
+### NEXSEC 2026 — Capture The Flag Competition
+
+*25–26 Nov 2026 · 🏆 Champion, university category · RM3,000*
+
+Organised by MCMC at MITEC, Kuala Lumpur, with around 1,500 participants from
+Malaysia and ASEAN. Team **Perisai+** (IIUM): Mohammad Danish Hakim Mohd Nasir,
+Muhammad Muhaimin Ridzuan and me. A year after finishing 3rd at NEXSEC 2025, we
+came back and won it. The prize was RM3,000, a plaque and an EC-Council certificate.
+
+Covered by Bernama:
+[English](https://www.bernama.com/en/general/news.php?id=2640024) ·
+[Bahasa Melayu](https://www.bernama.com/bm/am/news.php?id=2640010)
+
+### iHack 2026 — Capture The Flag Competition
+
+*Nov 2026 · 🏆 Champion (1st place)*
+
+Organised by the Faculty of Computer and Mathematical Sciences (FSKM), Universiti
+Teknologi MARA (UiTM) Shah Alam: an online jeopardy qualifier, then the main event in
+November.
 
 ### Sunway CTF 2026
 
