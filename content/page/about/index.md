@@ -53,10 +53,12 @@ See my full record, with results, certifications and talks, on the [Track Record
 This is just the beginning of my adventure.
 So grab some popcorn 🍿, join me in the rabbit hole 🐇, and let's see how deep we can go.
 
-👉 Stay tuned for the next writeup — and remember:
+👉 Stay tuned for the next writeup, and remember:
 **Every flag is a small victory!** 🏁
 
 Find me on [GitHub](https://github.com/Rizzykun) and [LinkedIn](https://www.linkedin.com/in/muhammad-afiq-danial-bin-mohd-bacho-01b177271/).
 
-![Pikachu, hacking](pokemon-pikachu.gif)
+![Pikachu welcomes you](pokemon-pikachu.gif)
+
+Pikachu welcomes you
 
