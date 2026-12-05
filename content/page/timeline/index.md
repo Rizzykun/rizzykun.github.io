@@ -238,15 +238,3 @@ Binary exploitation and buffer overflow fundamentals.
 ![Group photo (renamed from __03)](event__htb-meetup-5__02.jpg)
 ![Small group photo (renamed from __04)](event__htb-meetup-5__03.jpg)
 
-## Writing
-
-Short pieces I put on LinkedIn rather than here:
-
-- **AI is an accelerator, not a replacement for reasoning** (Aug 2026 *) — Reflection from the UCSI Agentic AI CTF on validating AI output and falling back on methodology when stuck.
-- **Bad documentation, not difficulty, is what slows you down** (Jul 2026 *) — On restructuring security notes: separating concepts from commands, linking notes instead of nesting folders, and writing for your future self.
-- **You can't be good at only red team or only blue team** (Dec 2025 *) — From NEXSEC 2025: why the two skill sets reinforce each other, and why report writing matters as much as technical skill.
-
----
-
-Teammates across most of these: Mohammad Danish Hakim bin Mohd Nasir,
-Muhammad Muhaimin Ridzuan and Syamil Yusof.
