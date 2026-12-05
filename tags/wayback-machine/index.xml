@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Wayback Machine on Rizzykun</title><link>https://rizzykun.github.io/tags/wayback-machine/</link><description>Recent content in Wayback Machine on Rizzykun</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 15 Oct 2025 01:45:47 +0000</lastBuildDate><atom:link href="https://rizzykun.github.io/tags/wayback-machine/index.xml" rel="self" type="application/rss+xml"/><item><title>Securinets CTF 2025: Preliminary</title><link>https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/</link><pubDate>Wed, 15 Oct 2025 01:45:47 +0000</pubDate><guid>https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/</guid><description>&lt;img src="https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-01.png" alt="Featured image of post Securinets CTF 2025: Preliminary" /&gt;&lt;h2 id="the-challenge"&gt;&lt;a href="#the-challenge" class="header-anchor"&gt;&lt;/a&gt;The challenge
+&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;G4M3&lt;/strong&gt; (OSINT, 443 points, 51 solves):&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Way back in the day, popular game developer Edmund McMillen was impressed by a
+speedrun of one of his games. Find the name of the game, the website where the
+speedrun was hosted, the rating of the speedrun video, and the email address the
+developer invited the speedrunner to send his full name to.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Flag format: &lt;code&gt;Securinets{game_site_rating_email}&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-01.png"
+width="775"
+height="539"
+srcset="https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-01_hu_fd2f2a6d1e8a4ca3.png 480w, https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-01.png 775w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="The G4M3 challenge card"
+class="gallery-image"
+data-flex-grow="143"
+data-flex-basis="345px"
+&gt;
+&lt;/p&gt;
+&lt;h2 id="approach"&gt;&lt;a href="#approach" class="header-anchor"&gt;&lt;/a&gt;Approach
+&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;1. Pin down the era.&lt;/strong&gt; A search for Edmund McMillen&amp;rsquo;s games shows the famous ones
+(&lt;em&gt;Super Meat Boy&lt;/em&gt;, &lt;em&gt;The Binding of Isaac&lt;/em&gt;) but goes back to &lt;em&gt;Gish&lt;/em&gt; in 2004. &amp;ldquo;Way back in
+the day&amp;rdquo; points at that early period, so the evidence probably lives on sites that were
+big for indie and Flash games then.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-02.png"
+width="1158"
+height="984"
+srcset="https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-02_hu_7421e199ec7d235a.png 480w, https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-02_hu_255546d1812547a5.png 1024w, https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-02.png 1158w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="Edmund McMillen’s game list, going back to Gish (2004)"
+class="gallery-image"
+data-flex-grow="117"
+data-flex-basis="282px"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. Find where he posted.&lt;/strong&gt; I listed the main indie, Flash and speedrunning
+communities of the early 2000s (I used ChatGPT to brainstorm the list), then searched
+each one for his name. On &lt;strong&gt;Newgrounds&lt;/strong&gt;, a user search for &amp;ldquo;Edmund McMillen&amp;rdquo; turns up
+the account &lt;strong&gt;Bluebaby&lt;/strong&gt;, his long-standing handle.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-03.png"
+width="1600"
+height="900"
+srcset="https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-03_hu_a7d4249da0969a35.png 480w, https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-03_hu_1ac6b2334c7df967.png 1024w, https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-03.png 1600w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="Newgrounds user search: the Bluebaby account"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;
+&lt;img src="https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-04.png"
+width="1600"
+height="901"
+srcset="https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-04_hu_9bae30c83177fa64.png 480w, https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-04_hu_12b747610e6bac12.png 1024w, https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-04.png 1600w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="The Bluebaby profile: Edmund McMillen, joined Newgrounds in 2001"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3. Search his posts, not the whole site.&lt;/strong&gt; Newgrounds lets you search the forums by
+author, so I searched Bluebaby&amp;rsquo;s posts for &amp;ldquo;speed&amp;rdquo;. Two hits, and one is exactly what
+the challenge describes: &lt;strong&gt;&amp;ldquo;Gish Speed Run&amp;rdquo;&lt;/strong&gt;, posted 7 August 2005.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-05.png"
+width="1600"
+height="900"
+srcset="https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-05_hu_b5459e0ea57114a4.png 480w, https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-05_hu_ae3d2d4cf8a5584a.png 1024w, https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-05.png 1600w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="Forum search of Bluebaby’s posts for “speed”"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4. Read the post.&lt;/strong&gt; Signed &amp;ldquo;-Edmund&amp;rdquo;, it says a speed run of a player beating &lt;em&gt;Gish&lt;/em&gt;
+in under 20 minutes &amp;ldquo;is now up on &lt;strong&gt;gametrailers.com&lt;/strong&gt;&amp;rdquo;, with a link to the video.
+That gives the &lt;strong&gt;game&lt;/strong&gt; and the &lt;strong&gt;site&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-06.png"
+width="1600"
+height="900"
+srcset="https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-06_hu_103f4f1e7db4a993.png 480w, https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-06_hu_f9ffb1e72a3f32fa.png 1024w, https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-06.png 1600w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="Edmund’s “Gish Speed Run” post pointing to gametrailers.com"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="426px"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;5. Recover a dead page.&lt;/strong&gt; The link
+(&lt;code&gt;http://gametrailers.com/gamepage.php?id=2057&lt;/code&gt;) no longer works. The Wayback Machine
+has 30 captures of it between 2005 and 2021. The archived page is GameTrailers&amp;rsquo; entry
+for &lt;em&gt;Gish&lt;/em&gt; (Chronic Logic, 2004), and its Official Media list includes &lt;strong&gt;&amp;ldquo;Speed Run&amp;rdquo;&lt;/strong&gt;
+with a rating of &lt;strong&gt;6.7&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-07.png"
+width="1144"
+height="735"
+srcset="https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-07_hu_c093de4d08cfb5fe.png 480w, https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-07_hu_181514ec997babd1.png 1024w, https://rizzykun.github.io/p/securinet-ctf-2025-preliminary/img-07.png 1144w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="Wayback Machine capture of the GameTrailers Gish page: Speed Run rated 6.7"
+class="gallery-image"
+data-flex-grow="155"
+data-flex-basis="373px"
+&gt;
+&lt;/p&gt;
+&lt;h2 id="result"&gt;&lt;a href="#result" class="header-anchor"&gt;&lt;/a&gt;Result
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Flag part&lt;/th&gt;
+&lt;th&gt;Answer&lt;/th&gt;
+&lt;th&gt;Source&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Game&lt;/td&gt;
+&lt;td&gt;Gish&lt;/td&gt;
+&lt;td&gt;Edmund&amp;rsquo;s Newgrounds post&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Site&lt;/td&gt;
+&lt;td&gt;gametrailers.com&lt;/td&gt;
+&lt;td&gt;Edmund&amp;rsquo;s Newgrounds post&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Rating&lt;/td&gt;
+&lt;td&gt;6.7&lt;/td&gt;
+&lt;td&gt;Archived GameTrailers page&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Email&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;td&gt;The last piece, from the developer&amp;rsquo;s invitation to the speedrunner&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="takeaways"&gt;&lt;a href="#takeaways" class="header-anchor"&gt;&lt;/a&gt;Takeaways
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Old usernames are the key to old OSINT: once &amp;ldquo;Edmund McMillen&amp;rdquo; became &amp;ldquo;Bluebaby&amp;rdquo;,
+the rest was searchable.&lt;/li&gt;
+&lt;li&gt;Search by author when a site allows it. A site-wide search would have buried the
+2005 post.&lt;/li&gt;
+&lt;li&gt;A dead link is a lead, not a dead end: the Wayback Machine kept the rating that the
+live web lost.&lt;/li&gt;
+&lt;/ul&gt;</description></item></channel></rss>

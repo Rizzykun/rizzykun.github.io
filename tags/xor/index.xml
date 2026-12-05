@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>XOR on Rizzykun</title><link>https://rizzykun.github.io/tags/xor/</link><description>Recent content in XOR on Rizzykun</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Tue, 07 Oct 2025 01:45:47 +0000</lastBuildDate><atom:link href="https://rizzykun.github.io/tags/xor/index.xml" rel="self" type="application/rss+xml"/><item><title>SUN CTF 2025: Get Clawed</title><link>https://rizzykun.github.io/p/get-clawed/</link><pubDate>Tue, 07 Oct 2025 01:45:47 +0000</pubDate><guid>https://rizzykun.github.io/p/get-clawed/</guid><description>&lt;img src="https://rizzykun.github.io/p/get-clawed/img-03.png" alt="Featured image of post SUN CTF 2025: Get Clawed" /&gt;&lt;h2 id="the-challenge"&gt;&lt;a href="#the-challenge" class="header-anchor"&gt;&lt;/a&gt;The challenge
+&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Get Clawed&lt;/strong&gt; (Forensics): analyse a disk image (&lt;code&gt;clawed.ad1&lt;/code&gt;) and a network capture
+(&lt;code&gt;traffic.pcapng&lt;/code&gt;) to uncover hidden data.&lt;/p&gt;
+&lt;h2 id="approach"&gt;&lt;a href="#approach" class="header-anchor"&gt;&lt;/a&gt;Approach
+&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;1. The disk: find what doesn&amp;rsquo;t belong.&lt;/strong&gt; I opened the AD1 image in FTK Imager and
+walked the user profile &lt;code&gt;sunwaylobster&lt;/code&gt;. Under &lt;code&gt;Documents\Homework&lt;/code&gt; sat
+&lt;code&gt;golden-answer.clawed&lt;/code&gt;, a file with an extension no real program uses, next to two
+ordinary PNGs. That is the target; the question is what turned it into &lt;code&gt;.clawed&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://rizzykun.github.io/p/get-clawed/img-01.png"
+width="1127"
+height="491"
+srcset="https://rizzykun.github.io/p/get-clawed/img-01_hu_8ee32b5a1642d330.png 480w, https://rizzykun.github.io/p/get-clawed/img-01_hu_72606db62f56fc41.png 1024w, https://rizzykun.github.io/p/get-clawed/img-01.png 1127w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="FTK Imager showing golden-answer.clawed in Documents\Homework"
+class="gallery-image"
+data-flex-grow="229"
+data-flex-basis="550px"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. The PCAP: spot the C2.&lt;/strong&gt; In the capture, repeated HTTP GET requests carrying a
+&lt;code&gt;?guid=&lt;/code&gt; parameter stood out. Regular, parameterised GETs like that look like a
+command-and-control beacon rather than normal browsing. The pattern matches
+&lt;strong&gt;TrevorC2&lt;/strong&gt;, a C2 framework that hides commands inside ordinary-looking web
+traffic. Two earlier write-ups of TrevorC2 challenges helped me confirm this and
+find a decryption script:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a class="link" href="https://qiaonpc.github.io/post/get-clawed/" target="_blank" rel="noopener"
+&gt;qiaonpc — Get Clawed&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://warlocksmurf.github.io/posts/cyberspacectf2024/" target="_blank" rel="noopener"
+&gt;warlocksmurf — CyberSpace CTF 2024&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;3. Decrypt the C2 session.&lt;/strong&gt; Running &lt;code&gt;trevorc2_decrypt.py&lt;/code&gt; against the capture
+recovered the operator&amp;rsquo;s commands in order: &lt;code&gt;whoami&lt;/code&gt;, then a download of a script
+from a GitHub gist, conversion of that script into an encoded command, and
+execution with &lt;code&gt;powershell.exe -EncodedCommand&lt;/code&gt;. After that the attacker drops a
+taunt file (&lt;code&gt;kekw.txt&lt;/code&gt;) and deletes &lt;code&gt;Downloads\umahacks&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://rizzykun.github.io/p/get-clawed/img-02.png"
+width="1040"
+height="777"
+srcset="https://rizzykun.github.io/p/get-clawed/img-02_hu_405d0d9df567d89d.png 480w, https://rizzykun.github.io/p/get-clawed/img-02_hu_28032dccab1677e3.png 1024w, https://rizzykun.github.io/p/get-clawed/img-02.png 1040w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="Decrypted TrevorC2 commands, including the gist download and encoded PowerShell"
+class="gallery-image"
+data-flex-grow="133"
+data-flex-basis="321px"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;The script it pulled down:
+&lt;a class="link" href="https://gist.githubusercontent.com/warlocksmurf/e19b5c0d8ab85e07573203ccaa6b39ef/raw/0b3ee0b5e7bc99bbbd4f618a6e025c6d4d6e3aee/sussy" target="_blank" rel="noopener"
+&gt;gist.githubusercontent.com/warlocksmurf/…/sussy&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4. Read the payload.&lt;/strong&gt; The gist content is base64-encoded PowerShell. Decoding it in
+CyberChef shows exactly what happened to the file:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;the key is &lt;code&gt;lobsterwashere&lt;/code&gt; (ASCII bytes);&lt;/li&gt;
+&lt;li&gt;it reads &lt;code&gt;Documents\Homework\golden-answer.png&lt;/code&gt;;&lt;/li&gt;
+&lt;li&gt;it XORs every byte with the key, repeating the key as needed;&lt;/li&gt;
+&lt;li&gt;it writes the result to &lt;code&gt;golden-answer.clawed&lt;/code&gt; and deletes the original PNG.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://rizzykun.github.io/p/get-clawed/img-03.png"
+width="1533"
+height="858"
+srcset="https://rizzykun.github.io/p/get-clawed/img-03_hu_6cc5531c3c299475.png 480w, https://rizzykun.github.io/p/get-clawed/img-03_hu_3238e42a8ab87a43.png 1024w, https://rizzykun.github.io/p/get-clawed/img-03.png 1533w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="CyberChef decoding the PowerShell: XOR with key “lobsterwashere”"
+class="gallery-image"
+data-flex-grow="178"
+data-flex-basis="428px"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;5. Reverse it.&lt;/strong&gt; XOR is its own inverse, so XORing &lt;code&gt;golden-answer.clawed&lt;/code&gt; with the
+same repeating key restores the original bytes. Saved as a PNG, the image opens and
+shows the flag.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://rizzykun.github.io/p/get-clawed/img-04.png"
+width="643"
+height="363"
+srcset="https://rizzykun.github.io/p/get-clawed/img-04_hu_32b1ca8ae158dacc.png 480w, https://rizzykun.github.io/p/get-clawed/img-04.png 643w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="Recovered golden-answer.png with the flag"
+class="gallery-image"
+data-flex-grow="177"
+data-flex-basis="425px"
+&gt;
+&lt;/p&gt;
+&lt;h2 id="flag"&gt;&lt;a href="#flag" class="header-anchor"&gt;&lt;/a&gt;Flag
+&lt;/h2&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sunctf25{n0t_tr3v0r_fr0m_GTA}
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="takeaways"&gt;&lt;a href="#takeaways" class="header-anchor"&gt;&lt;/a&gt;Takeaways
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Disk and network evidence answer different questions: the disk showed &lt;em&gt;what&lt;/em&gt; was
+damaged, the PCAP showed &lt;em&gt;how&lt;/em&gt;.&lt;/li&gt;
+&lt;li&gt;Beacon-like HTTP (repeated requests carrying an ID parameter) is worth
+checking against known C2 frameworks before trying to reverse it from scratch.&lt;/li&gt;
+&lt;li&gt;Ransomware-style &amp;ldquo;encryption&amp;rdquo; in CTFs is often a repeating-key XOR, and once the
+key is known it undoes itself.&lt;/li&gt;
+&lt;/ul&gt;</description></item></channel></rss>
