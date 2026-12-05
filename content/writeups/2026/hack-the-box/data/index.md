@@ -2,7 +2,7 @@
 title: "Hack The Box: Data"
 description: "Chaining an unauthenticated Grafana 8.0.0 file read, a PBKDF2 hash crack and a wildcard sudo rule into root on an Easy Linux machine."
 slug: data
-date: 2026-12-05T00:00:00Z
+date: 2026-11-06T00:00:00Z
 image: img-01.png
 categories:
   - Hack The Box
@@ -17,7 +17,7 @@ draft: false
 
 ---
 
-## 1. Machine Information
+## Machine Information
 
 | Field | Value |
 |---|---|
@@ -35,7 +35,7 @@ draft: false
 
 ---
 
-## 2. Executive Summary
+## Executive Summary
 
 Data exposed a Grafana 8.0.0 instance on TCP/3000 that was vulnerable to **CVE-2021-43798**, an unauthenticated arbitrary file read via path traversal in plugin asset loading. The bug was used to read the container's `/etc/passwd` and to exfiltrate `/var/lib/grafana/grafana.db`.
 
@@ -51,7 +51,7 @@ On the host, `boris` could run `/snap/bin/docker exec *` as root via a `NOPASSWD
 
 ---
 
-## 3. Reconnaissance
+## Reconnaissance
 
 A full TCP port scan established the exposed attack surface:
 
@@ -82,7 +82,7 @@ Key results:
 
 ---
 
-## 4. Enumeration
+## Enumeration
 
 Browsing to the discovered web service presents the standard Grafana login page. The footer discloses the exact version: **v8.0.0 (41f0542c1e)**.
 
@@ -112,9 +112,9 @@ Grafana **8.0.0** falls inside the affected range for **CVE-2021-43798** (Grafan
 
 ---
 
-## 5. Initial Foothold
+## Initial Foothold
 
-### 5.1 CVE-2021-43798 — arbitrary file read
+### CVE-2021-43798 — arbitrary file read
 
 The plugin asset route does not normalise `../` sequences, allowing traversal outside the plugins directory:
 
@@ -135,7 +135,7 @@ The same request works from a browser when the traversal segments are URL-encode
 
 **Figure 7 — The same traversal rendered in Chromium, returning the container's `/etc/passwd`.**
 
-### 5.2 Exfiltrating the Grafana database
+### Exfiltrating the Grafana database
 
 The primitive was used to read Grafana's SQLite database:
 
@@ -160,7 +160,7 @@ sqlite3 grafana.db "select id,login,email from user;"
 
 **Figure 8 — `grafana.db` exfiltrated through the traversal; user table enumerates `admin` and `boris`.**
 
-### 5.3 Extracting and cracking the password hash
+### Extracting and cracking the password hash
 
 Grafana stores passwords as **PBKDF2-HMAC-SHA256**, 10,000 iterations, 50-byte derived key, with a per-user ASCII salt:
 
@@ -194,7 +194,7 @@ boris : [REDACTED]
 
 **Figure 9 — Cracked PBKDF2-SHA256 hash for `boris`; the hash and password are blacked out.**
 
-### 5.4 Credential reuse in Grafana
+### Credential reuse in Grafana
 
 The recovered password also authenticated against the Grafana application itself. The login API returned `{"message":"Logged in"}`, and `/api/user` confirmed identity `boris` (user id 2).
 
@@ -208,7 +208,7 @@ The profile page confirms the account identity and email:
 
 **Figure 11 — Grafana profile page for `boris`, confirming credential reuse.**
 
-### 5.5 SSH access
+### SSH access
 
 The same credentials were valid for SSH, yielding a shell as `boris` on the host.
 
@@ -218,9 +218,9 @@ The same credentials were valid for SSH, yielding a shell as `boris` on the host
 
 ---
 
-## 6. Privilege Escalation
+## Privilege Escalation
 
-### 6.1 Sudo misconfiguration
+### Sudo misconfiguration
 
 Enumeration of `boris`'s sudo rights revealed a single, highly permissive rule:
 
@@ -237,7 +237,7 @@ The wildcard after `exec` allows **any** arguments, including `docker exec`'s `-
 
 The running Grafana container was identified from the `grafana-server` process cgroup, yielding container ID `e6ff5b1cbc85cdb2157879161e42a08c1062da655f5a6b7e24488342339d4b81`.
 
-### 6.2 Abusing `docker exec --privileged`
+### Abusing `docker exec --privileged`
 
 Because the sudo rule matches arbitrary trailing arguments, the privileged flag is accepted:
 
@@ -250,7 +250,7 @@ Inside the privileged container, `uid=0(root)` was obtained and the host block d
 
 ---
 
-## 7. User Flag
+## User Flag
 
 After authenticating as `boris`, the user flag was read from the home directory:
 
@@ -266,7 +266,7 @@ The value is blacked out in Figure 14 and is not repeated here.
 
 ---
 
-## 8. Root/System Flag
+## Root/System Flag
 
 The host filesystem mounted from `/dev/sda1` exposed `/root/root.txt`:
 
@@ -280,7 +280,7 @@ Both flags were submitted and accepted by the platform (`Data user is now owned`
 
 ---
 
-## 9. Lessons Learned
+## Lessons Learned
 
 1. **Patch internet-facing monitoring tools.** Grafana 8.0.0 is vulnerable to an unauthenticated file-read primitive. Monitoring dashboards are frequently exposed and must be patched and network-restricted.
 2. **Protect secret stores.** Grafana's SQLite database contains password hashes and salts. File-read vulnerabilities must be treated as credential compromise.
@@ -292,7 +292,7 @@ Both flags were submitted and accepted by the platform (`Data user is now owned`
 
 ---
 
-## 10. References
+## References
 
 - NVD — CVE-2021-43798: https://nvd.nist.gov/vuln/detail/CVE-2021-43798
 - Grafana security advisory — path traversal in plugin assets
