@@ -92,7 +92,7 @@ Entered mid-CPTS-prep to test whether a learned pentest methodology transfers to
 
 Short, high-pressure final round under four hours. Exposed Active Directory as the next area to build depth in.
 
-![You and teammates at the machines](competition__taming-ictf-f8-2026__01.jpg)
+![My team at the machines](competition__taming-ictf-f8-2026__01.jpg)
 ![Score progression graph](competition__taming-ictf-f8-2026__03.jpg)
 
 ### iGOH 2025 — Finals
@@ -101,7 +101,7 @@ Short, high-pressure final round under four hours. Exposed Active Directory as t
 
 One challenge short of solving everything in the prelims.
 
-![Game of Hackers signage with the team (renamed from igoh__03)](competition__igoh-2025__01.jpg)
+![Game of Hackers signage with the team](competition__igoh-2025__01.jpg)
 
 ### NEXSEC 2025 — Intervarsity Cyber Forensic Challenge
 
@@ -109,7 +109,7 @@ One challenge short of solving everything in the prelims.
 
 Qualified through a jeopardy-format round into a finals round built like real incident response: raw artifacts, full analysis, and a written incident report, with only one hour on day two to answer from prior analysis. Handled the forensics category for the team; prepared with HTB Sherlock challenges and weekly write-ups.
 
-![Mock cheque - 2nd place, RM1,600](competition__nexsec-2025__01.jpg)
+![Cheque: 3rd place, RM 1,000, NEXSEC 2025](competition__nexsec-2025__01.jpg)
 ![Team with the cheque and organisers](competition__nexsec-2025__02.jpg)
 ![Team at the NEXSEC backdrop](competition__nexsec-2025__03.jpg)
 
@@ -119,7 +119,7 @@ Qualified through a jeopardy-format round into a finals round built like real in
 
 Individual offline event, joined primarily for networking rather than placing.
 
-![SherpaSec backdrop (renamed from igoh__01 - this photo is SherpaCTF, not iGOH)](competition__sherpactf-2025__01.jpg)
+![SherpaSec backdrop](competition__sherpactf-2025__01.jpg)
 
 ### IBOH 2025 — International Battle of Hackers
 
@@ -128,8 +128,8 @@ Individual offline event, joined primarily for networking rather than placing.
 Stage 1 was a jeopardy round that qualified the team for Stage 2, a first-time Attack & Defence format where the opening hours go to patching your own machine before other teams exploit it.
 
 ![PERISAI Beta on stage, IIUM 3930 points](competition__iboh-2025__01.jpg)
-![You at the Battle of Hackers Stage 1 backdrop (renamed from iboh__12)](competition__iboh-2025__02.jpg)
-![5th place banner - PERISAI Beta (renamed from iboh__13)](competition__iboh-2025__03.jpg)
+![Me at the Battle of Hackers Stage 1 backdrop](competition__iboh-2025__02.jpg)
+![5th place banner, PERISAI Beta](competition__iboh-2025__03.jpg)
 
 ### System Override CTF
 
@@ -137,7 +137,7 @@ Stage 1 was a jeopardy round that qualified the team for Stage 2, a first-time A
 
 On-site event with roughly 200 participants.
 
-![Your setup at the venue](competition__system-override-2025__01.jpg)
+![My setup at the venue](competition__system-override-2025__01.jpg)
 ![Scoreboard - 12th place](competition__system-override-2025__02.jpg)
 
 ### Siber Siaga 2025 CODE COMBAT
@@ -165,7 +165,7 @@ Team CTF focused on collaboration and problem-solving under time pressure.
 
 48-hour online competition joined during semester break.
 
-![L3AK scoreboard (renamed from l3ak__02)](competition__l3ak-ctf-2025__01.jpg)
+![L3AK scoreboard](competition__l3ak-ctf-2025__01.jpg)
 
 ### ICECTF
 
@@ -173,7 +173,7 @@ Team CTF focused on collaboration and problem-solving under time pressure.
 
 Placed top 10 as a two-person team, against a field where most top-10 teams had three members.
 
-![ICECTF Chapter 1, 12 April 2025 - team photo (renamed from umcs__01; this photo is ICECTF)](competition__icectf-2025__01.jpg)
+![ICECTF Chapter 1, 12 April 2025: team photo](competition__icectf-2025__01.jpg)
 
 ### UMCS CTF 2025
 
@@ -181,7 +181,7 @@ Placed top 10 as a two-person team, against a field where most top-10 teams had 
 
 Solved two challenges; just outside the top-25 cutoff for the final round.
 
-!['Hidden in Plain Graphic' challenge card (renamed from umcs__04)](competition__umcs-ctf-2025__01.jpg)
+!['Hidden in Plain Graphic' challenge card](competition__umcs-ctf-2025__01.jpg)
 
 ## Certifications and training
 
@@ -191,7 +191,7 @@ Solved two challenges; just outside the top-25 cutoff for the final round.
 
 ![HTB Penetration Tester path progress screen (11/28 modules)](certification__htb-cpts__01.jpg)
 
-![Linux Fundamentals completion card (renamed from l3ak__01 - it's an HTB module, not the CTF)](certification__htb-academy-modules__01.jpg)
+![Linux Fundamentals completion card](certification__htb-academy-modules__01.jpg)
 
 ## Talks and community
 
@@ -201,7 +201,7 @@ Solved two challenges; just outside the top-25 cutoff for the final round.
 
 Author of challenges for Liga CTF 2026 and other events. Writing challenges forces both the attacker's and the defender's perspective on the same problem.
 
-![You presenting at the HTB meetup](role__ctf-challenge-creator__01.jpg)
+![Me presenting at the HTB meetup](role__ctf-challenge-creator__01.jpg)
 ![Speaking to the room](role__ctf-challenge-creator__04.jpg)
 
 ### Speaker — Hack The Box Meetup
@@ -216,7 +216,7 @@ First speaking slot; shared knowledge with the local HTB community.
 
 Two-day program. Day 1 blue team: memory analysis and malware analysis. Day 2 red team: mobile pentest and XSS / web exploitation.
 
-![You with the CYSEC x RE:HACK banner](event__cslu-2025__01.jpg)
+![At the CYSEC x RE:HACK banner](event__cslu-2025__01.jpg)
 ![Full cohort group photo](event__cslu-2025__02.jpg)
 
 ### Introduction to Capture The Flag
@@ -225,8 +225,8 @@ Two-day program. Day 1 blue team: memory analysis and malware analysis. Day 2 re
 
 Cybersecurity fundamentals, the Hack The Box platform, and a hands-on Web CTF workshop.
 
-![You at the Hack The Box session screen](event__gdg-upm-intro-ctf__01.jpg)
-![Full group photo (renamed from gdg__03)](event__gdg-upm-intro-ctf__02.jpg)
+![My laptop during the Hack The Box session](event__gdg-upm-intro-ctf__01.jpg)
+![Full group photo](event__gdg-upm-intro-ctf__02.jpg)
 
 ### HTB Meetup #5 — printf(" Hello, Pwn World ! ")
 
@@ -234,7 +234,7 @@ Cybersecurity fundamentals, the Hack The Box platform, and a hands-on Web CTF wo
 
 Binary exploitation and buffer overflow fundamentals.
 
-![Speaker session in progress (renamed from htb-meetup-5__02)](event__htb-meetup-5__01.jpg)
-![Group photo (renamed from __03)](event__htb-meetup-5__02.jpg)
-![Small group photo (renamed from __04)](event__htb-meetup-5__03.jpg)
+![Speaker session in progress](event__htb-meetup-5__01.jpg)
+![Group photo](event__htb-meetup-5__02.jpg)
+![Small group photo](event__htb-meetup-5__03.jpg)
 
