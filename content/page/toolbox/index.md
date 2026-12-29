@@ -4,7 +4,7 @@ description: "The tools and references I actually reach for during a CTF."
 slug: "toolbox"
 links:
   - title: CyberChef
-    description: The cyber swiss army knife — base64, XOR, magic decode. Used in nearly every writeup here.
+    description: The cyber swiss army knife for base64, XOR and magic decode. Used in nearly every writeup here.
     website: https://gchq.github.io/CyberChef/
   - title: FTK Imager
     description: Mounting and carving disk images. How the Dumpster Diving flag came out of the Recycle Bin.
@@ -13,7 +13,7 @@ links:
     description: Archived snapshots of dead sites. Essential when the OSINT trail runs through the 2000s web.
     website: https://web.archive.org/
   - title: Wireshark
-    description: Packet analysis — spotting the C2-style HTTP beacons in a PCAP.
+    description: Packet analysis, for spotting the C2-style HTTP beacons in a PCAP.
     website: https://www.wireshark.org/
   - title: Autopsy
     description: Open-source digital forensics platform, for when FTK Imager is not enough.

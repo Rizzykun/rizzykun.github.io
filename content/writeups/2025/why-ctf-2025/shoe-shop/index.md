@@ -1,6 +1,6 @@
 ---
 title: "WHY CTF 2025: Shoe Shop"
-description: "A textbook IDOR — incrementing a cart id straight into the admin's basket and the flag sitting inside it."
+description: "A textbook IDOR: incrementing a cart id straight into the admin's basket and the flag sitting inside it."
 slug: web-shoe-shop
 date: 2025-08-25T09:14:47Z
 image: shoeshop.png
@@ -17,7 +17,7 @@ draft: false
 
 We just launched a brand-new [shoe store](https://shoe-shop-1.ctf.zone/) to sell some fancy kicks.
 Unfortunately, the admin beat us to it and already snagged the **exclusive pair** in his cart. 👟✨
-But hey—feel free to explore the shop, try out the cart, and see what you can uncover.
+But hey, feel free to explore the shop, try out the cart, and see what you can uncover.
 
 * * *
 
@@ -50,7 +50,7 @@ So let’s try checking **id #1 cart**:
 
 `https://shoe-shop-1.ctf.zone/index.php?page=cart&id=1`
 
-Bingo! 🎯 We just accessed another user’s cart. And guess who that is? Yep—the admin.
+Bingo! 🎯 We just accessed another user’s cart. And guess who that is? Yep, the admin.
 
 ![](shoeshop2.png)
 

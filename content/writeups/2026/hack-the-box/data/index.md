@@ -47,7 +47,7 @@ On the host, `boris` could run `/snap/bin/docker exec *` as root via a `NOPASSWD
 
 ![Figure 1](img-01.png)
 
-**Figure 1 — End-to-end attack path from the unauthenticated Grafana traversal to host root.**
+**Figure 1: End-to-end attack path from the unauthenticated Grafana traversal to host root.**
 
 ---
 
@@ -59,11 +59,11 @@ A full TCP port scan established the exposed attack surface:
 nmap -p- --min-rate 5000 -T4 10.129.234.47
 ```
 
-Only two ports were open — **22/tcp (SSH)** and **3000/tcp (HTTP)** — with the remaining 65,533 TCP ports closed.
+Only two ports were open, **22/tcp (SSH)** and **3000/tcp (HTTP)**, with the remaining 65,533 TCP ports closed.
 
 ![Figure 2](img-02.png)
 
-**Figure 2 — Full TCP port scan identifying SSH (22) and HTTP (3000).**
+**Figure 2: Full TCP port scan identifying SSH (22) and HTTP (3000).**
 
 A service and version scan followed:
 
@@ -73,12 +73,12 @@ nmap -p22,3000 -sCV 10.129.234.47
 
 Key results:
 
-- `22/tcp` — OpenSSH 7.6p1 Ubuntu 4ubuntu0.7
-- `3000/tcp` — **Grafana HTTP**, redirecting to `/login`
+- `22/tcp`: OpenSSH 7.6p1 Ubuntu 4ubuntu0.7
+- `3000/tcp`: **Grafana HTTP**, redirecting to `/login`
 
 ![Figure 3](img-03.png)
 
-**Figure 3 — Service and version detection; port 3000 identifies Grafana.**
+**Figure 3: Service and version detection; port 3000 identifies Grafana.**
 
 ---
 
@@ -88,7 +88,7 @@ Browsing to the discovered web service presents the standard Grafana login page.
 
 ![Figure 4](img-04.png)
 
-**Figure 4 — Grafana login page on TCP/3000; the footer discloses version 8.0.0.**
+**Figure 4: Grafana login page on TCP/3000; the footer discloses version 8.0.0.**
 
 The health endpoint confirms the version without authentication:
 
@@ -106,7 +106,7 @@ curl -s http://10.129.234.47:3000/api/health
 
 ![Figure 5](img-05.png)
 
-**Figure 5 — Grafana version 8.0.0 disclosed by `/api/health`.**
+**Figure 5: Grafana version 8.0.0 disclosed by `/api/health`.**
 
 Grafana **8.0.0** falls inside the affected range for **CVE-2021-43798** (Grafana 8.0.0–8.3.0), an unauthenticated path traversal in `/public/plugins/<plugin>/...`.
 
@@ -114,7 +114,7 @@ Grafana **8.0.0** falls inside the affected range for **CVE-2021-43798** (Grafan
 
 ## Initial Foothold
 
-### CVE-2021-43798 — arbitrary file read
+### CVE-2021-43798: arbitrary file read
 
 The plugin asset route does not normalise `../` sequences, allowing traversal outside the plugins directory:
 
@@ -127,13 +127,13 @@ The response returned the container's `/etc/passwd`. Container-style accounts an
 
 ![Figure 6](img-06.png)
 
-**Figure 6 — Path traversal reading the container's `/etc/passwd` from the terminal.**
+**Figure 6: Path traversal reading the container's `/etc/passwd` from the terminal.**
 
 The same request works from a browser when the traversal segments are URL-encoded (`..%2f`), demonstrating the vulnerability is reachable by any HTTP client, not just a custom script:
 
 ![Figure 7](img-07.png)
 
-**Figure 7 — The same traversal rendered in Chromium, returning the container's `/etc/passwd`.**
+**Figure 7: The same traversal rendered in Chromium, returning the container's `/etc/passwd`.**
 
 ### Exfiltrating the Grafana database
 
@@ -158,7 +158,7 @@ sqlite3 grafana.db "select id,login,email from user;"
 
 ![Figure 8](img-08.png)
 
-**Figure 8 — `grafana.db` exfiltrated through the traversal; user table enumerates `admin` and `boris`.**
+**Figure 8: `grafana.db` exfiltrated through the traversal; user table enumerates `admin` and `boris`.**
 
 ### Extracting and cracking the password hash
 
@@ -192,7 +192,7 @@ boris : [REDACTED]
 
 ![Figure 9](img-09.png)
 
-**Figure 9 — Cracked PBKDF2-SHA256 hash for `boris`; the hash and password are blacked out.**
+**Figure 9: Cracked PBKDF2-SHA256 hash for `boris`; the hash and password are blacked out.**
 
 ### Credential reuse in Grafana
 
@@ -200,13 +200,13 @@ The recovered password also authenticated against the Grafana application itself
 
 ![Figure 10](img-10.png)
 
-**Figure 10 — Authenticated Grafana session using the cracked `boris` password.**
+**Figure 10: Authenticated Grafana session using the cracked `boris` password.**
 
 The profile page confirms the account identity and email:
 
 ![Figure 11](img-11.png)
 
-**Figure 11 — Grafana profile page for `boris`, confirming credential reuse.**
+**Figure 11: Grafana profile page for `boris`, confirming credential reuse.**
 
 ### SSH access
 
@@ -214,7 +214,7 @@ The same credentials were valid for SSH, yielding a shell as `boris` on the host
 
 ![Figure 12](img-12.png)
 
-**Figure 12 — Initial access: authenticated SSH session as `boris` on host `data`.**
+**Figure 12: Initial access: authenticated SSH session as `boris` on host `data`.**
 
 ---
 
@@ -233,7 +233,7 @@ The wildcard after `exec` allows **any** arguments, including `docker exec`'s `-
 
 ![Figure 13](img-13.png)
 
-**Figure 13 — `sudo -l` shows `NOPASSWD: /snap/bin/docker exec *`; the Grafana container ID is recovered from its cgroup.**
+**Figure 13: `sudo -l` shows `NOPASSWD: /snap/bin/docker exec *`; the Grafana container ID is recovered from its cgroup.**
 
 The running Grafana container was identified from the `grafana-server` process cgroup, yielding container ID `e6ff5b1cbc85cdb2157879161e42a08c1062da655f5a6b7e24488342339d4b81`.
 
@@ -262,7 +262,7 @@ The value is blacked out in Figure 14 and is not repeated here.
 
 ![Figure 14](img-14.png)
 
-**Figure 14 — User flag retrieved from `/home/boris/user.txt`; the flag is blacked out.**
+**Figure 14: User flag retrieved from `/home/boris/user.txt`; the flag is blacked out.**
 
 ---
 
@@ -276,7 +276,7 @@ Both flags were submitted and accepted by the platform (`Data user is now owned`
 
 ![Figure 15](img-15.png)
 
-**Figure 15 — Privileged container execution, host disk mount, and root flag retrieval (flag blacked out).**
+**Figure 15: Privileged container execution, host disk mount, and root flag retrieval (flag blacked out).**
 
 ---
 
@@ -294,7 +294,7 @@ Both flags were submitted and accepted by the platform (`Data user is now owned`
 
 ## References
 
-- NVD — CVE-2021-43798: https://nvd.nist.gov/vuln/detail/CVE-2021-43798
-- Grafana security advisory — path traversal in plugin assets
-- Hashcat hash mode 10900 — PBKDF2-HMAC-SHA256
-- Hack The Box — Data machine profile
+- NVD, CVE-2021-43798: https://nvd.nist.gov/vuln/detail/CVE-2021-43798
+- Grafana security advisory: path traversal in plugin assets
+- Hashcat hash mode 10900: PBKDF2-HMAC-SHA256
+- Hack The Box: Data machine profile

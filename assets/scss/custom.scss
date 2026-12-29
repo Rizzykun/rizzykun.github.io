@@ -1,5 +1,5 @@
 /*
-*   Rizzykun — terminal theme for Hugo Theme Stack
+*   Rizzykun: terminal theme for Hugo Theme Stack
 *
 *   Loaded last by the theme's style.scss, so everything here overrides the
 *   defaults. Organised as: tokens -> chrome -> content -> components.
@@ -17,7 +17,7 @@
     --article-font-family: var(--base-font-family);
     --article-line-height: 1.75;
 
-    /* Shape — flatter and tighter than the stock theme */
+    /* Shape: flatter and tighter than the stock theme */
     --card-border-radius: 8px;
     --tag-border-radius: 4px;
     --section-separation: 32px;
@@ -117,7 +117,7 @@ body {
     background-image: linear-gradient(var(--card-separator-color) 1px, transparent 1px),
         linear-gradient(90deg, var(--card-separator-color) 1px, transparent 1px);
     background-size: 64px 64px;
-    /* Deliberately not `background-attachment: fixed` — it forces a full
+    /* Deliberately not `background-attachment: fixed`: it forces a full
        repaint on every scroll frame and is unreliable on mobile Safari. */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -237,7 +237,7 @@ body {
         }
 
         /* Covers are screenshots, and the informative part of a screenshot is
-           almost always the top — anchor the crop there rather than centring. */
+           almost always the top: anchor the crop there rather than centring. */
         .article-image img {
             object-position: top;
             transition: transform 0.4s ease;
@@ -306,7 +306,7 @@ body {
     }
 }
 
-/* Tags: bracketed and outlined — `[ osint ]`. */
+/* Tags: bracketed and outlined: `[ osint ]`. */
 .article-tags a,
 .tagCloud-tags a {
     font-family: var(--mono-font-family);
@@ -388,7 +388,7 @@ body {
             opacity: 0.6;
         }
 
-        /* Inline code — flags, hashes, payloads. These carry the writeups.
+        /* Inline code: flags, hashes, payloads. These carry the writeups.
            Scoped with `:not(pre) >` so the chip treatment never lands on the
            <code> elements inside a highlighted block (including the line-number
            gutter, where it would paint a light box over the digits). */
@@ -421,7 +421,7 @@ body {
             font-style: normal;
         }
 
-        /* Screenshots are evidence — frame them so they read as artefacts. */
+        /* Screenshots are evidence: frame them so they read as artefacts. */
         img {
             border-radius: 6px;
             border: 1px solid var(--card-border-color);
@@ -449,7 +449,7 @@ body {
 }
 
 /* ==========================================================================
-   7. Code blocks — terminal chrome
+   7. Code blocks: terminal chrome
    ========================================================================== */
 
 .article-page .main-article .article-content {
@@ -536,7 +536,7 @@ body {
         }
 
         /* Chroma puts a trailing newline inside each .lnt, and the theme makes
-           them `display: block` — under `white-space: pre` that newline then
+           them `display: block`: under `white-space: pre` that newline then
            costs a second line, so the gutter drifts one row per line. Inline
            spans let the newline itself do the wrapping, keeping the numbers
            level with their code. */

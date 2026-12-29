@@ -42,7 +42,7 @@ I searched through popular social platforms and eventually located Bravo’s **X
 
 ![Image2](2.png)
 
-Scrolling through his timeline revealed an interesting clue—a suspicious **Google Drive link**:
+Scrolling through his timeline revealed an interesting clue: a suspicious **Google Drive link**:
 
 ![Image3](3.png)
 

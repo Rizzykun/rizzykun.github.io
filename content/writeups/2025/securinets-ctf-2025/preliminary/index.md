@@ -72,7 +72,7 @@ with a rating of **6.7**.
 | Game | Gish | Edmund's Newgrounds post |
 | Site | gametrailers.com | Edmund's Newgrounds post |
 | Rating | 6.7 | Archived GameTrailers page |
-| Email | Not covered | — |
+| Email | Not covered | n/a |
 
 ## Takeaways
 

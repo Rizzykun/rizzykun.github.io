@@ -1,6 +1,6 @@
 ---
 title: "Track Record"
-description: "Competitions, certifications, publications and talks — the things behind the writeups."
+description: "Competitions, certifications, publications and talks: the things behind the writeups."
 slug: "timeline"
 image: competition__nexsec-2025__02.jpg
 menu:
@@ -21,23 +21,23 @@ so they may be off by a few weeks.
 
 | Date | Event | Result |
 |---|---|---|
-| 25–26 Nov 2026 | **NEXSEC 2026 — Capture The Flag Competition** | 🏆 Champion (university category) · RM3,000 |
-| 17–18 Nov 2026 | **iHack 2026 — Capture The Flag (Attack & Defense)** | 🏆 Champion · RM6,000 |
+| 25–26 Nov 2026 | **NEXSEC 2026: Capture The Flag Competition** | 🏆 Champion (university category) · RM3,000 |
+| 17–18 Nov 2026 | **iHack 2026: Capture The Flag (Attack & Defense)** | 🏆 Champion · RM6,000 |
 | Sep 2026 * | **Sunway CTF 2026** | 6th place (5th Runner Up) · RM700 |
 | Aug 2026 * | **Agentic AI-Driven CTF 2026** | 6th place |
-| Jan 2026 * | **Taming iCTF F8 — Grand Finale** | Grand Finale qualifier |
-| 4 Dec 2025 | **iGOH 2025 — Finals** | 8th place (finals) |
-| Dec 2025 * | **NEXSEC 2025 — Intervarsity Cyber Forensic Challenge** | 3rd place · RM1,000 |
-| 24 Nov 2025 | **SherpaCTF 2025** | — |
-| 8 Nov 2025 | **IBOH 2025 — International Battle of Hackers** | Stage 1: 5th place (local category) · Stage 2: 9th place (Attack & Defence, 29 Nov 2025) |
+| Jan 2026 * | **Taming iCTF F8: Grand Finale** | Grand Finale qualifier |
+| 4 Dec 2025 | **iGOH 2025: Finals** | 8th place (finals) |
+| Dec 2025 * | **NEXSEC 2025: Intervarsity Cyber Forensic Challenge** | 3rd place · RM1,000 |
+| 24 Nov 2025 | **SherpaCTF 2025** | Participated |
+| 8 Nov 2025 | **IBOH 2025: International Battle of Hackers** | Stage 1: 5th place (local category) · Stage 2: 9th place (Attack & Defence, 29 Nov 2025) |
 | Nov 2025 * | **System Override CTF** | 3rd place in round 1; 12th of 56 teams overall |
 | Oct 2025 * | **Siber Siaga 2025 CODE COMBAT** | 14th place, Final Stage |
-| 30 Aug 2025 | **SunCTF 2025** | — |
-| Jul 2025 * | **L3AK CTF 2025** | Solved 'Whitespace' — cracked by only 132 of 1,500+ teams |
+| 30 Aug 2025 | **SunCTF 2025** | Participated |
+| Jul 2025 * | **L3AK CTF 2025** | Solved 'Whitespace', cracked by only 132 of 1,500+ teams |
 | 12 Apr 2025 | **ICECTF** | Top 10 |
 | 11 Apr 2025 | **UMCS CTF 2025** | ~40th place |
 
-### NEXSEC 2026 — Capture The Flag Competition
+### NEXSEC 2026: Capture The Flag Competition
 
 *25–26 Nov 2026 · 🏆 Champion, university category · RM3,000*
 
@@ -56,7 +56,7 @@ Covered by Bernama:
 *Photos: Aizat Zainal / [MalaysiaGazette](https://malaysiagazette.com/), from
 "NEXSEC2026: UIAM juara CTF, tebus kekalahan edisi lalu".*
 
-### iHack 2026 — Capture The Flag (Attack & Defense)
+### iHack 2026: Capture The Flag (Attack & Defense)
 
 *17–18 Nov 2026 · 🏆 Champion · RM6,000*
 
@@ -86,7 +86,7 @@ Entered mid-CPTS-prep to test whether a learned pentest methodology transfers to
 ![Competition hall, main screen](competition__agentic-ai-ctf-2026__01.jpg)
 ![Final scoreboard](competition__agentic-ai-ctf-2026__03.jpg)
 
-### Taming iCTF F8 — Grand Finale
+### Taming iCTF F8: Grand Finale
 
 *Jan 2026 * · Grand Finale qualifier*
 
@@ -95,7 +95,7 @@ Short, high-pressure final round under four hours. Exposed Active Directory as t
 ![My team at the machines](competition__taming-ictf-f8-2026__01.jpg)
 ![Score progression graph](competition__taming-ictf-f8-2026__03.jpg)
 
-### iGOH 2025 — Finals
+### iGOH 2025: Finals
 
 *4 Dec 2025 · 8th place (finals)*
 
@@ -103,7 +103,7 @@ One challenge short of solving everything in the prelims.
 
 ![Game of Hackers signage with the team](competition__igoh-2025__01.jpg)
 
-### NEXSEC 2025 — Intervarsity Cyber Forensic Challenge
+### NEXSEC 2025: Intervarsity Cyber Forensic Challenge
 
 *Dec 2025 * · 3rd place · RM1,000*
 
@@ -121,7 +121,7 @@ Individual offline event, joined primarily for networking rather than placing.
 
 ![SherpaSec backdrop](competition__sherpactf-2025__01.jpg)
 
-### IBOH 2025 — International Battle of Hackers
+### IBOH 2025: International Battle of Hackers
 
 *8 Nov 2025 · Stage 1: 5th place (local category) · Stage 2: 9th place (Attack & Defence, 29 Nov 2025)*
 
@@ -161,7 +161,7 @@ Team CTF focused on collaboration and problem-solving under time pressure.
 
 ### L3AK CTF 2025
 
-*Jul 2025 * · Solved 'Whitespace' — cracked by only 132 of 1,500+ teams*
+*Jul 2025 * · Solved 'Whitespace', cracked by only 132 of 1,500+ teams*
 
 48-hour online competition joined during semester break.
 
@@ -185,12 +185,12 @@ Solved two challenges; just outside the top-25 cutoff for the final round.
 
 ## Certifications
 
-- **CCNA: Enterprise Networking, Security, and Automation** — Feb 2026 *
+- **CCNA: Enterprise Networking, Security, and Automation**: Feb 2026 *
 
 ## Training
 
-- **HTB Academy: Penetration Tester path (preparation for the CPTS exam)** — 2026. All course modules completed; exam not yet taken
-- **HTB Academy modules** — Jul 2025 *. Linux Fundamentals and others — directory navigation through container creation
+- **HTB Academy: Penetration Tester path (preparation for the CPTS exam)**: 2026. All course modules completed; exam not yet taken
+- **HTB Academy modules**: Jul 2025 *. Linux Fundamentals and others, from directory navigation to container creation
 
 ![Linux Fundamentals completion card](certification__htb-academy-modules__01.jpg)
 
@@ -212,7 +212,7 @@ Abdul Rahman bin Ahmad Dahlan (IIUM).
 
 ## Talks and community
 
-### Speaker — ICECTF Workshop 2026
+### Speaker: ICECTF Workshop 2026
 
 *10–11 Oct 2026*
 
@@ -228,7 +228,7 @@ by SIG: Cybersecurity IIUM at the Kulliyyah of ICT (KICT), IIUM.
 
 Author of challenges for Liga CTF 2026 and other events. Writing challenges forces both the attacker's and the defender's perspective on the same problem.
 
-### Speaker — Hack The Box Meetup, IIUM
+### Speaker: Hack The Box Meetup, IIUM
 
 *2026 \**
 
@@ -256,7 +256,7 @@ Cybersecurity fundamentals, the Hack The Box platform, and a hands-on Web CTF wo
 ![My laptop during the Hack The Box session](event__gdg-upm-intro-ctf__01.jpg)
 ![Full group photo](event__gdg-upm-intro-ctf__02.jpg)
 
-### HTB Meetup #5 — printf(" Hello, Pwn World ! ")
+### HTB Meetup #5: printf(" Hello, Pwn World ! ")
 
 *May 2025 \**
 

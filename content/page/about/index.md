@@ -3,7 +3,7 @@ title: "About"
 description: "Who runs this site, what gets published here, and why."
 slug: "about"
 image: cover.png
-# Keeps the old /p/hello-world/ URL working — this page absorbed that post.
+# Keeps the old /p/hello-world/ URL working: this page absorbed that post.
 aliases:
   - /p/hello-world/
 menu:
