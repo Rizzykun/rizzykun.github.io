@@ -1,6 +1,6 @@
 ---
 title: "Writeups"
-description: "CTF challenges I've solved, written up the way I actually worked through them — dead ends included."
+description: "CTF challenges I've solved, with the steps, tools and reasoning behind each one."
 menu:
     main:
         weight: 10

@@ -183,13 +183,14 @@ Solved two challenges; just outside the top-25 cutoff for the final round.
 
 !['Hidden in Plain Graphic' challenge card](competition__umcs-ctf-2025__01.jpg)
 
-## Certifications and training
+## Certifications
 
-- **HTB CPTS — Certified Penetration Testing Specialist** — 2026. All course modules completed; exam not yet taken
 - **CCNA: Enterprise Networking, Security, and Automation** — Feb 2026 *
-- **HTB Academy modules** — Jul 2025 *. Linux Fundamentals and others — directory navigation through container creation
 
-![HTB Penetration Tester path progress screen (11/28 modules)](certification__htb-cpts__01.jpg)
+## Training
+
+- **HTB Academy: Penetration Tester path (preparation for the CPTS exam)** — 2026. All course modules completed; exam not yet taken
+- **HTB Academy modules** — Jul 2025 *. Linux Fundamentals and others — directory navigation through container creation
 
 ![Linux Fundamentals completion card](certification__htb-academy-modules__01.jpg)
 

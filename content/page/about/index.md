@@ -14,51 +14,45 @@ menu:
 comments: false
 ---
 
-# 🎉 Welcome to My CTF Writeups!
+I'm **Muhammad Afiq Danial bin Mohd Bacho**. Online and in competitions I go by
+**Rizzykun**. I'm a final-year Computer Science student at the International
+Islamic University Malaysia (IIUM), specialising in network and cybersecurity.
 
-Hey there, thanks for visiting my website 👋
+I play CTFs, create challenges and build security tools. I'm interested in both
+sides of security: how an attack works, and how to detect it.
 
-I'm **Rizzykun**. I play CTF (Capture The Flag) games and I create challenges. I'm a cybersecurity enthusiast, and I live in Kuala Lumpur.
+## Looking for an internship
 
-I've decided to start writing about my CTF journey! 🚩
-I'm still a beginner. But I want to learn, and I want to share what I learn from my mistakes and experiences.
+I'm looking for a **6-month cybersecurity internship from 22 February to
+22 August 2027**, in Kuala Lumpur or Selangor. I'm open to any security role,
+including SOC, threat detection, digital forensics and penetration testing.
 
----
+The best way to reach me is [LinkedIn](https://www.linkedin.com/in/muhammad-afiq-danial-bin-mohd-bacho-01b177271/).
 
-## 💡 What to Expect Here
-- Writeups of CTF challenges I've solved 🕵️
-- How I think while I solve challenges (the chaos in my head 🤯)
-- Lessons, mistakes and "aha!" moments ✨
-- Security tools I build, and the things I break along the way 🖥️
-- Resources and tips I pick up 📚
+## Competitions
 
----
+I have taken part in 15+ competitions since April 2025. In 2026 I won two
+championships, at **iHack 2026** and **NEXSEC 2026**. I have also reached the
+finals of NEXSEC 2025, iGOH, IBOH and Siber Siaga.
 
-## 🚀 Why I'm Doing This
-CTFs can feel hard at first. But they are also **super fun and addictive**.
-By writing everything down, I can track my progress. I also hope to help other beginners who are just starting out. 🌱
+See the full record, with results, training and talks, on the
+[Track Record](/timeline/) page.
 
----
+## What I build
 
-## 🏁 Competitions so far
+- [LogHunt](/projects/loghunt/): a Python toolkit that turns Linux, Windows and
+  web server logs into scored incidents and an investigation report.
+  [Source code on GitHub](https://github.com/Rizzykun/LogHunt).
+- [Context-Aware IDPS for Web Servers](/projects/idps-web-servers/): my Final
+  Year Project, which won a Silver Award at the FYP 1 evaluation.
 
-I have taken part in 15+ competitions since ICECTF in April 2025. In 2026 I won two championships, at **iHack 2026** and **NEXSEC 2026**. I have also reached the finals of NEXSEC, iGOH, IBOH and Siber Siaga.
+## What's on this site
 
-See my full record, with results, certifications and talks, on the [Track Record](/timeline/) page.
+- [Writeups](/writeups/) of CTF challenges, mostly forensics and OSINT
+- [Projects](/projects/) I have built
+- The [tools](/toolbox/) I use most
 
-
----
-
-## ⚡ Final Words
-This is just the beginning of my adventure.
-So grab some popcorn 🍿, join me in the rabbit hole 🐇, and let's see how deep we can go.
-
-👉 Stay tuned for the next writeup, and remember:
-**Every flag is a small victory!** 🏁
+I write these to track my own progress, and to help people who are just starting
+out in CTFs.
 
 Find me on [GitHub](https://github.com/Rizzykun) and [LinkedIn](https://www.linkedin.com/in/muhammad-afiq-danial-bin-mohd-bacho-01b177271/).
-
-![Pikachu welcomes you](pokemon-pikachu.gif)
-
-Pikachu welcomes you
-
