@@ -6,7 +6,7 @@
        - pages nested in subfolders that are not themselves sections still
          count, so content/writeups/2025/<event>/<post>/ is listed.
 
-     Taxonomy pages are untouched — they still use the theme's list.html. */}}
+     Taxonomy pages are untouched: they still use the theme's list.html. */}}
 
 {{ define "main" }}
     {{- $pages := where .RegularPagesRecursive "Params.hidden" "!=" true -}}
@@ -29,7 +29,7 @@
 
     {{- if eq (len $pages) 0 -}}
         <p class="section-empty">
-            Nothing published here yet — first post coming soon.
+            Nothing published here yet. First post coming soon.
         </p>
     {{- else -}}
         {{ $paginator := .Paginate $pages }}

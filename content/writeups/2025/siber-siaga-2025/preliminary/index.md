@@ -1,6 +1,6 @@
 ---
 title: "Siber Siaga 2025: Preliminary"
-description: "Two forensics challenges — carving a deleted flag out of the Recycle Bin with FTK Imager, and recovering a viewport artefact from a disk image."
+description: "Two forensics challenges: carving a deleted flag out of the Recycle Bin with FTK Imager, and recovering a viewport artefact from a disk image."
 slug: siber-siaga-2025-preliminary
 date: 2025-09-22T11:45:47Z
 image: img-01.png

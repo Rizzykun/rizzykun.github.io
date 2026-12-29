@@ -25,7 +25,7 @@ environment?
 
 ## The sensory wall
 
-The centrepiece of the proposed lab is a **sensory wall** — students explore
+The centrepiece of the proposed lab is a **sensory wall**, where students explore
 mechanical, electronic and STEM tools through touch, audio guidance and
 Braille, rather than through a screen or a whiteboard.
 
@@ -39,7 +39,7 @@ for. It's the part I'd point to first: the best solutions came from
 understanding the people who would actually use them, not from what we assumed
 they needed.
 
-Managing it taught me a different set of skills than I'm used to — coordinating
+Managing it taught me a different set of skills than I'm used to: coordinating
 a diverse team, handling things that went sideways, and keeping everyone moving
 toward the same goal.
 

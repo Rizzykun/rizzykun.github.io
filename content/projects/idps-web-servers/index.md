@@ -15,14 +15,14 @@ draft: false
 ---
 
 **Automated Context-Aware Intrusion Detection and Prevention System (IDPS) for
-Web Servers** — my Final Year Project, built with Mohammad Danish Hakim bin
+Web Servers** is my Final Year Project, built with Mohammad Danish Hakim bin
 Mohd Nasir.
 
 ## The idea
 
 Most detection systems decide whether a request is malicious by looking at the
-request. This project adds **context** — what else is happening around that
-request — so prevention decisions are based on more than a signature match in
+request. This project adds **context** (what else is happening around that
+request) so prevention decisions are based on more than a signature match in
 isolation.
 
 ## What FYP 1 covered

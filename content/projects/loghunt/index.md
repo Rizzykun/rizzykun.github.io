@@ -1,5 +1,5 @@
 ---
-title: "LogHunt — Security Log Investigation Toolkit"
+title: "LogHunt: Security Log Investigation Toolkit"
 description: "A Python toolkit that parses Linux, Windows and web server logs, detects suspicious activity, correlates the findings into incidents, scores them out of 100 and writes the investigation report. Built over a weekend, tested against a scripted intrusion."
 slug: loghunt
 image: project__loghunt__01.png
@@ -50,7 +50,7 @@ writing a parser:
 1. **An alert with no context is unactionable.** "Brute force from
    203.0.113.77" is background radiation on anything facing the internet.
    "Brute force, then a *successful* login, then a privileged command, then an
-   encoded PowerShell payload — same address, twenty minutes" is an incident.
+   encoded PowerShell payload, all from the same address in twenty minutes" is an incident.
 2. **A severity label cannot rank a queue.** Twenty `HIGH` alerts still leave
    you picking one at random.
 3. **The evidence is split across files that look nothing alike.** The attack
@@ -59,9 +59,9 @@ writing a parser:
 
 ## How it works
 
-Everything hangs off one decision: **normalize first**. Every parser — Linux
-`auth.log` (syslog and RFC3339), Windows Security (Event Viewer text, CSV or
-JSON) and Apache/Nginx access logs — emits the same 20-field event. After that,
+Everything hangs off one decision: **normalize first**. Every parser emits
+the same 20-field event, whether it reads Linux `auth.log` (syslog and RFC3339),
+Windows Security logs (Event Viewer text, CSV or JSON) or Apache/Nginx access logs. After that,
 one detection rule covers SSH and Windows event 4625 at the same time, without
 knowing either format exists.
 
@@ -78,7 +78,7 @@ any extra rule:
   `low`. `powershell.exe -nop -w hidden -enc <base64>` is `critical`. A flat
   "these binaries are suspicious" list produces a queue nobody reads.
 - **Web findings say *suspected*.** A signature match proves a payload was
-  *sent*, never that it worked — so the HTTP status sits next to every
+  *sent*, never that it worked, so the HTTP status sits next to every
   finding. A 200 on an injection attempt is the thing that changes your day.
 - **Routine `sudo` is `low` by default.** An admin using sudo is the most
   common line in an auth log. That rule exists to feed a chain, not to page
@@ -91,7 +91,7 @@ any extra rule:
 Correlation is the feature the whole project rests on, and my first version of
 it was quietly broken.
 
-I grouped alerts by any shared entity — source IP, account, **or host** —
+I grouped alerts by any shared entity (source IP, account, **or host**)
 within a time window. Host seemed obviously useful: a Windows process event
 carries no client IP, so how else do you tie it back to the logon that spawned
 it?
@@ -102,7 +102,7 @@ intrusion, because everything happened on the same two servers. Technically
 correct grouping. Completely useless as an investigation.
 
 Dropping host as a linking key gave me a clean **20-minute, 24-alert chain**
-with the unrelated password-spray sitting in its own separate incident — and
+with the unrelated password-spray sitting in its own separate incident, and
 the cross-log-source links still held, because the attacker's IP ties the web
 exploitation to the SSH brute force, and the *account* ties the Windows process
 events back to their logon.
@@ -115,7 +115,7 @@ rule that works better.
 ## Risk scoring you can argue with
 
 Every score is `base severity + frequency + context + correlation`, capped at
-100 — and the breakdown is shown wherever the number is:
+100, and the breakdown is shown wherever the number is:
 
 ```text
  70  base severity (critical)
@@ -135,7 +135,7 @@ higher than the capped total, so the "why this score" table silently disagreed
 with the score above it. If you're going to show your working, the working has
 to add up.
 
-Correlation is a real feedback loop rather than decoration — alerts get scored,
+Correlation is a real feedback loop rather than decoration: alerts get scored,
 grouped into incidents, then **re-scored** now that the chain is known. The same
 17-failure brute force scores lower on its own than it does when followed by a
 login and a privileged command. There's a test that asserts exactly that.
@@ -153,22 +153,22 @@ be checked instead of admired.
 | | attack dataset | clean baseline |
 |---|---|---|
 | Events | 9,779 | 9,669 |
-| Alerts | 43 (16 critical, 5 high) | **18 — all low/info, zero medium+** |
+| Alerts | 43 (16 critical, 5 high) | **18, all low/info, zero medium+** |
 | Attack-only rules that fired | 10 of 11 | **0 of 6** |
-| Top incident | **100/100 CRITICAL** — 24 alerts, 7 stages, 20 min, all 3 log sources | 47/100 MEDIUM |
+| Top incident | **100/100 CRITICAL**: 24 alerts, 7 stages, 20 min, all 3 log sources | 47/100 MEDIUM |
 
 The second column is the one that matters. Detecting the attack is easy if you
-don't care how much you shout on a quiet day, and the tests assert **both** —
+don't care how much you shout on a quiet day, and the tests assert **both**:
 detection on one dataset and silence on the other. Loosen a threshold and the
 suite fails.
 
 The scripted intrusion runs from reconnaissance through to cleanup: 41 path
 probes, SQL injection and traversal attempts, 17 failed SSH passwords for
 `admin`, the password landing one second after the last failure, `/etc/shadow`
-read via sudo, a UID 0 account created, then a jump to the domain controller —
+read via sudo, a UID 0 account created, then a jump to the domain controller:
 RDP logon, encoded PowerShell download cradle, `certutil` transfer, SAM hive
-export — and finally a new account added to Administrators and the security
-audit log cleared.
+export. At the end, a new account is added to Administrators and the security
+audit log is cleared.
 
 LogHunt reconstructs all eight stages as a single incident.
 
@@ -177,7 +177,7 @@ LogHunt reconstructs all eight stages as a single incident.
 ## MITRE ATT&CK, only where it's earned
 
 22 techniques come out of the sample scenario. I only mapped a technique where
-log evidence actually supports it — it's easy to inflate a coverage chart by
+log evidence actually supports it. It's easy to inflate a coverage chart by
 attaching techniques a rule can't really prove, and it makes investigations
 worse while making the screenshot look better.
 
@@ -203,13 +203,13 @@ like limitations you haven't found:
   not against real-world traffic.
 
 Next on the list: `.evtx` and Sysmon parsing, Linux session reconstruction so
-sudo inherits its session's source address, and Sigma rule import — the engine
+sudo inherits its session's source address, and Sigma rule import. The engine
 already separates rule logic from the schema, so that one should slot in.
 
 ## Why this one, next to the FYP
 
-My [Final Year Project](/projects/idps-web-servers/) is a context-aware IDPS —
-it detects and prevents web attacks as they happen. LogHunt is the other half
+My [Final Year Project](/projects/idps-web-servers/) is a context-aware IDPS.
+It detects and prevents web attacks as they happen. LogHunt is the other half
 of that story: investigating the evidence an attack leaves behind.
 
 One stops the request. The other reconstructs what the request was part of. I

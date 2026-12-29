@@ -34,8 +34,8 @@ command-and-control beacon rather than normal browsing. The pattern matches
 traffic. Two earlier write-ups of TrevorC2 challenges helped me confirm this and
 find a decryption script:
 
-- [qiaonpc — Get Clawed](https://qiaonpc.github.io/post/get-clawed/)
-- [warlocksmurf — CyberSpace CTF 2024](https://warlocksmurf.github.io/posts/cyberspacectf2024/)
+- [qiaonpc: Get Clawed](https://qiaonpc.github.io/post/get-clawed/)
+- [warlocksmurf: CyberSpace CTF 2024](https://warlocksmurf.github.io/posts/cyberspacectf2024/)
 
 **3. Decrypt the C2 session.** Running `trevorc2_decrypt.py` against the capture
 recovered the operator's commands in order: `whoami`, then a download of a script
