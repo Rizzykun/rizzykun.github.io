@@ -20,6 +20,8 @@ draft: false
 **LogHunt** takes a pile of log files and answers the question an analyst
 actually has: *what happened, to whom, and what do I check next?*
 
+**Source code: [github.com/Rizzykun/LogHunt](https://github.com/Rizzykun/LogHunt)**
+
 It is not a SIEM, and I deliberately kept it from becoming one. It is the part
 of the workflow between "here are 9,000 log lines" and "here is the incident
 report".
@@ -183,7 +185,7 @@ worse while making the screenshot look better.
 
 ## What it can't do
 
-Written down properly in the repo, because limitations you haven't stated read
+Written down properly in [the repo](https://github.com/Rizzykun/LogHunt), because limitations you haven't stated read
 like limitations you haven't found:
 
 - Detection is threshold and signature based. **No ML.** A patient attacker who

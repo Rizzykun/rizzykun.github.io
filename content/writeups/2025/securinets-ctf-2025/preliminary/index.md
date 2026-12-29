@@ -1,6 +1,6 @@
 ---
 title: "Securinets CTF 2025: Preliminary"
-description: "Tracing a 2000s-era game developer across defunct speedrun sites and the Wayback Machine to recover a game name, rating and contact email."
+description: "Tracing a 2000s-era game developer across defunct speedrun sites and the Wayback Machine to recover the game, the site and the video rating. Partial writeup: three of the four flag parts."
 slug: securinet-ctf-2025-preliminary
 date: 2025-10-15T01:45:47Z
 image: img-01.png
@@ -11,6 +11,9 @@ tags:
   - Wayback Machine
 draft: false
 ---
+
+> **Partial writeup.** This covers three of the four flag parts: the game, the site and
+> the rating. The email address, and so the full flag, is not included.
 
 ## The challenge
 
@@ -69,7 +72,7 @@ with a rating of **6.7**.
 | Game | Gish | Edmund's Newgrounds post |
 | Site | gametrailers.com | Edmund's Newgrounds post |
 | Rating | 6.7 | Archived GameTrailers page |
-| Email | — | The last piece, from the developer's invitation to the speedrunner |
+| Email | Not covered | — |
 
 ## Takeaways
 
