@@ -189,7 +189,7 @@ Solved two challenges; just outside the top-25 cutoff for the final round.
 
 ## Training
 
-- **HTB Academy: Penetration Tester path (preparation for the CPTS exam)**: 2026. All course modules completed; exam not yet taken
+- **HTB Academy: Penetration Tester path (preparation for the CPTS exam)**: 2026. 99.8% completed; exam not yet taken
 - **HTB Academy modules**: Jul 2025 *. Linux Fundamentals and others, from directory navigation to container creation
 
-![Linux Fundamentals completion card](certification__htb-academy-modules__01.jpg)
+![HTB Academy Penetration Tester path, 99.8% completed](certification__htb-cpts-path__01.png)
