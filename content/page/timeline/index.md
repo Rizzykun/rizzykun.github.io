@@ -109,6 +109,8 @@ One challenge short of solving everything in the prelims.
 
 Qualified through a jeopardy-format round into a finals round built like real incident response: raw artifacts, full analysis, and a written incident report, with only one hour on day two to answer from prior analysis. Handled the forensics category for the team; prepared with HTB Sherlock challenges and weekly write-ups.
 
+[Read my qualifiers writeup](/p/nexsec-2025-qualifiers/).
+
 ![Cheque: 3rd place, RM 1,000, NEXSEC 2025](competition__nexsec-2025__01.jpg)
 ![Team with the cheque and organisers](competition__nexsec-2025__02.jpg)
 ![Team at the NEXSEC backdrop](competition__nexsec-2025__03.jpg)
