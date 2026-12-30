@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Threat Detection on Rizzykun</title><link>https://rizzykun.github.io/tags/threat-detection/</link><description>Recent content in Threat Detection on Rizzykun</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://rizzykun.github.io/tags/threat-detection/index.xml" rel="self" type="application/rss+xml"/><item><title>Context-Aware IDPS for Web Servers</title><link>https://rizzykun.github.io/projects/idps-web-servers/</link><pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate><guid>https://rizzykun.github.io/projects/idps-web-servers/</guid><description>&lt;img src="https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__dashboard-overview.png" alt="Featured image of post Context-Aware IDPS for Web Servers" /&gt;&lt;p&gt;&lt;strong&gt;CAIDPS (Automated Context-Aware Intrusion Detection and Prevention System for
+Web Servers)&lt;/strong&gt; is my Final Year Project at IIUM, built with Mohammad Danish Hakim
+bin Mohd Nasir.&lt;/p&gt;
+&lt;p&gt;It sits in front of a web application, checks every request, and stops attacks
+before they reach the application. Then it shows the analyst &lt;strong&gt;the line of code the
+attack was aiming at&lt;/strong&gt;.&lt;/p&gt;
+&lt;h2 id="the-problem"&gt;&lt;a href="#the-problem" class="header-anchor"&gt;&lt;/a&gt;The problem
+&lt;/h2&gt;&lt;p&gt;Take this string: &lt;code&gt;' OR 1=1 --&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;In a login form that builds a raw SQL query, it can open someone&amp;rsquo;s account. In a
+forum post about SQL injection, it is just text. A firewall that only matches
+patterns cannot tell the difference, so it either misses attacks or raises false
+alarms. It also forgets each request as soon as it is checked, and it never tells the
+analyst if the application was really vulnerable.&lt;/p&gt;
+&lt;h2 id="how-it-works"&gt;&lt;a href="#how-it-works" class="header-anchor"&gt;&lt;/a&gt;How it works
+&lt;/h2&gt;&lt;p&gt;&lt;img src="https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__architecture.png"
+width="1600"
+height="659"
+srcset="https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__architecture_hu_f40d1ef4195de170.png 480w, https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__architecture_hu_b2a24a63909a6c54.png 1024w, https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__architecture.png 1600w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="How a request moves through CAIDPS"
+class="gallery-image"
+data-flex-grow="242"
+data-flex-basis="582px"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;Every request goes through a reverse proxy. The proxy decodes it, splits it into
+fields, and collects four kinds of evidence for each field:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Rules:&lt;/strong&gt; does the value match a known attack pattern?&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Grammar:&lt;/strong&gt; would the value break out of the code it is sent to, such as a SQL
+query or a shell command?&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Profiles:&lt;/strong&gt; does it look like what this field normally contains?&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Models:&lt;/strong&gt; do two language models, a character model and a DistilBERT model,
+think it is an attack?&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;A source code scanner reads the protected application and maps which field reaches
+which dangerous function. A small scoring model then combines the evidence, and the
+request is allowed, flagged or blocked.&lt;/p&gt;
+&lt;p&gt;It also &lt;strong&gt;remembers attackers&lt;/strong&gt;. A repeat attacker is first rate-limited, then blocked
+for 1 hour, 6 hours, 24 hours or 7 days. Once an IP is blocked, even its harmless
+requests get a 403, while other visitors still reach the site. An analyst can
+undo any block.&lt;/p&gt;
+&lt;h2 id="from-an-alert-to-the-line-of-code"&gt;&lt;a href="#from-an-alert-to-the-line-of-code" class="header-anchor"&gt;&lt;/a&gt;From an alert to the line of code
+&lt;/h2&gt;&lt;p&gt;&lt;img src="https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__alert-decision.png"
+width="1600"
+height="1000"
+srcset="https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__alert-decision_hu_f8c034da280c691c.png 480w, https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__alert-decision_hu_86f63e5763b7b2dd.png 1024w, https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__alert-decision.png 1600w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="Alert page for a blocked SQL injection, with the vulnerable line on the right"
+class="gallery-image"
+data-flex-grow="160"
+data-flex-basis="384px"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;This is a SQL injection against the login form of OWASP Juice Shop. The left side
+explains why it was blocked. The right side points to the vulnerable query at
+&lt;code&gt;routes/login.ts&lt;/code&gt;, line 34.&lt;/p&gt;
+&lt;p&gt;The dashboard also groups alerts into incidents, maps attacks to MITRE ATT&amp;amp;CK, and
+keeps a log of all traffic so an analyst can mark attacks the system missed.&lt;/p&gt;
+&lt;h2 id="how-we-tested-it"&gt;&lt;a href="#how-we-tested-it" class="header-anchor"&gt;&lt;/a&gt;How we tested it
+&lt;/h2&gt;&lt;p&gt;It is easy to get a good score by tuning a detector on its own test data. To avoid
+that, we fixed the pass rules before each round, opened the test data once, and
+never used it again.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Our first two sealed rounds failed.&lt;/strong&gt; One raised too many false alarms, and both
+got harmless inputs wrong that the older detector had handled correctly. We fixed the
+causes and made new test data each time. The next two rounds passed.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;Round 3 (g8)&lt;/th&gt;
+&lt;th&gt;Round 4 (g9)&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;False alarms on normal requests&lt;/td&gt;
+&lt;td&gt;0 of 3,256&lt;/td&gt;
+&lt;td&gt;0 of 3,180&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Normal requests blocked&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Attacks caught, without source code&lt;/td&gt;
+&lt;td&gt;66.24%&lt;/td&gt;
+&lt;td&gt;50.81%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Attacks caught, with source code&lt;/td&gt;
+&lt;td&gt;69.01%&lt;/td&gt;
+&lt;td&gt;47.73%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Rewritten attacks that got past, without source code&lt;/td&gt;
+&lt;td&gt;1.01%&lt;/td&gt;
+&lt;td&gt;2.45%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Time to check a request, without source code (95th percentile)&lt;/td&gt;
+&lt;td&gt;19.5 ms&lt;/td&gt;
+&lt;td&gt;39.2 ms&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Round 4 looks worse because its attacks were harder: we removed every attack form used
+in earlier rounds. On the same round 4 attacks, the new version still caught 2.17
+percentage points more than the one before it. It also blocked all 14 exploits that
+we had confirmed working on running test applications. Everything ran on a laptop CPU, with no GPU.&lt;/p&gt;
+&lt;h2 id="what-it-cant-do-yet"&gt;&lt;a href="#what-it-cant-do-yet" class="header-anchor"&gt;&lt;/a&gt;What it can&amp;rsquo;t do yet
+&lt;/h2&gt;&lt;p&gt;&lt;img src="https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__detection-by-class.png"
+width="1600"
+height="821"
+srcset="https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__detection-by-class_hu_f011691ebb2b89f8.png 480w, https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__detection-by-class_hu_c65914f85e1a70c.png 1024w, https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__detection-by-class.png 1600w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="Attacks caught by type in round 4"
+class="gallery-image"
+data-flex-grow="194"
+data-flex-basis="467px"
+&gt;
+&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Two attack types are weak.&lt;/strong&gt; It caught 97% of SQL injection and 89.9% of XSS, but
+only 17.5% of path traversal and 2.3% of command injection.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The normal traffic was not from real users.&lt;/strong&gt; We crawled it from eight test
+applications, so zero false alarms there does not prove zero in production.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Some attacks don&amp;rsquo;t show in the content&lt;/strong&gt;, such as a JWT with its signature removed.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The scanner stays inside one function.&lt;/strong&gt; It does not follow a value across files.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;We tested one request at a time&lt;/strong&gt;, not many users at once.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Next steps would be running it silently beside a real website, following values
+across files, and sending alerts to a SIEM.&lt;/p&gt;
+&lt;h2 id="what-i-learned"&gt;&lt;a href="#what-i-learned" class="header-anchor"&gt;&lt;/a&gt;What I learned
+&lt;/h2&gt;&lt;p&gt;FYP 1 was mostly research, and its dashboard ran on generated alerts. In FYP 2 we
+replaced those with real detection. The biggest lesson was that &lt;strong&gt;context helped more
+than a bigger model&lt;/strong&gt;. What fixed our failed rounds was stricter rules about what
+counts as evidence.&lt;/p&gt;
+&lt;h2 id="built-with"&gt;&lt;a href="#built-with" class="header-anchor"&gt;&lt;/a&gt;Built with
+&lt;/h2&gt;&lt;p&gt;Python, FastAPI, PostgreSQL, Redis, DistilBERT on ONNX Runtime, React, TypeScript and
+Docker.&lt;/p&gt;
+&lt;h2 id="recognition"&gt;&lt;a href="#recognition" class="header-anchor"&gt;&lt;/a&gt;Recognition
+&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Silver Award&lt;/strong&gt; at the FYP 1 project evaluation, 3–4 June 2026.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://rizzykun.github.io/projects/idps-web-servers/project__fyp1-idps__02.jpg"
+width="960"
+height="1280"
+srcset="https://rizzykun.github.io/projects/idps-web-servers/project__fyp1-idps__02_hu_a91c99c7ba595a54.jpg 480w, https://rizzykun.github.io/projects/idps-web-servers/project__fyp1-idps__02.jpg 960w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="Poster board with the live monitors"
+class="gallery-image"
+data-flex-grow="75"
+data-flex-basis="180px"
+&gt;
+&lt;img src="https://rizzykun.github.io/projects/idps-web-servers/project__fyp1-idps__01.jpg"
+width="960"
+height="1280"
+srcset="https://rizzykun.github.io/projects/idps-web-servers/project__fyp1-idps__01_hu_aad7989d459809fe.jpg 480w, https://rizzykun.github.io/projects/idps-web-servers/project__fyp1-idps__01.jpg 960w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="At the FYP poster and demo setup"
+class="gallery-image"
+data-flex-grow="75"
+data-flex-basis="180px"
+&gt;
+&lt;/p&gt;</description></item><item><title>LogHunt: Security Log Investigation Toolkit</title><link>https://rizzykun.github.io/projects/loghunt/</link><pubDate>Fri, 18 Sep 2026 00:00:00 +0000</pubDate><guid>https://rizzykun.github.io/projects/loghunt/</guid><description>&lt;img src="https://rizzykun.github.io/projects/loghunt/project__loghunt__01.png" alt="Featured image of post LogHunt: Security Log Investigation Toolkit" /&gt;&lt;p&gt;&lt;strong&gt;LogHunt&lt;/strong&gt; takes a pile of log files and answers the question an analyst
+actually has: &lt;em&gt;what happened, to whom, and what do I check next?&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Source code: &lt;a class="link" href="https://github.com/Rizzykun/LogHunt" target="_blank" rel="noopener"
+&gt;github.com/Rizzykun/LogHunt&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;It is not a SIEM, and I deliberately kept it from becoming one. It is the part
+of the workflow between &amp;ldquo;here are 9,000 log lines&amp;rdquo; and &amp;ldquo;here is the incident
+report&amp;rdquo;.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;auth.log · security.log · access.log
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Log parsers format vote
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Normalization one schema
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Detection engine 11 rules
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Event correlation → incidents
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Risk scoring 0–100
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Investigation report
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="the-problem-i-was-actually-solving"&gt;&lt;a href="#the-problem-i-was-actually-solving" class="header-anchor"&gt;&lt;/a&gt;The problem I was actually solving
+&lt;/h2&gt;&lt;p&gt;Three things make log investigation painful, and none of them are fixed by
+writing a parser:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;An alert with no context is unactionable.&lt;/strong&gt; &amp;ldquo;Brute force from
+203.0.113.77&amp;rdquo; is background radiation on anything facing the internet.
+&amp;ldquo;Brute force, then a &lt;em&gt;successful&lt;/em&gt; login, then a privileged command, then an
+encoded PowerShell payload, all from the same address in twenty minutes&amp;rdquo; is an incident.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A severity label cannot rank a queue.&lt;/strong&gt; Twenty &lt;code&gt;HIGH&lt;/code&gt; alerts still leave
+you picking one at random.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The evidence is split across files that look nothing alike.&lt;/strong&gt; The attack
+crosses the web log, the auth log and the Windows event log. Joining them
+is manual work.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id="how-it-works"&gt;&lt;a href="#how-it-works" class="header-anchor"&gt;&lt;/a&gt;How it works
+&lt;/h2&gt;&lt;p&gt;Everything hangs off one decision: &lt;strong&gt;normalize first&lt;/strong&gt;. Every parser emits
+the same 20-field event, whether it reads Linux &lt;code&gt;auth.log&lt;/code&gt; (syslog and RFC3339),
+Windows Security logs (Event Viewer text, CSV or JSON) or Apache/Nginx access logs. After that,
+one detection rule covers SSH and Windows event 4625 at the same time, without
+knowing either format exists.&lt;/p&gt;
+&lt;p&gt;Format detection works by &lt;strong&gt;parser vote&lt;/strong&gt;: every parser gets a sample of the
+file and whichever recognises the most lines wins. Filenames lie; content
+doesn&amp;rsquo;t.&lt;/p&gt;
+&lt;p&gt;Eleven rules across six families: brute force, login-after-brute-force,
+anomalous login source, privilege escalation, web attack, and suspicious
+process execution. Three judgement calls did more for the output quality than
+any extra rule:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The binary isn&amp;rsquo;t the alert, the command line is.&lt;/strong&gt; &lt;code&gt;cmd.exe /c dir&lt;/code&gt; is
+&lt;code&gt;low&lt;/code&gt;. &lt;code&gt;powershell.exe -nop -w hidden -enc &amp;lt;base64&amp;gt;&lt;/code&gt; is &lt;code&gt;critical&lt;/code&gt;. A flat
+&amp;ldquo;these binaries are suspicious&amp;rdquo; list produces a queue nobody reads.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Web findings say &lt;em&gt;suspected&lt;/em&gt;.&lt;/strong&gt; A signature match proves a payload was
+&lt;em&gt;sent&lt;/em&gt;, never that it worked, so the HTTP status sits next to every
+finding. A 200 on an injection attempt is the thing that changes your day.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Routine &lt;code&gt;sudo&lt;/code&gt; is &lt;code&gt;low&lt;/code&gt; by default.&lt;/strong&gt; An admin using sudo is the most
+common line in an auth log. That rule exists to feed a chain, not to page
+anyone at 3am.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://rizzykun.github.io/projects/loghunt/project__loghunt__01.png"
+width="1584"
+height="949"
+srcset="https://rizzykun.github.io/projects/loghunt/project__loghunt__01_hu_6583958a16993021.png 480w, https://rizzykun.github.io/projects/loghunt/project__loghunt__01_hu_922860364cfc3731.png 1024w, https://rizzykun.github.io/projects/loghunt/project__loghunt__01.png 1584w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="The dashboard overview, with the highest-risk incident up front"
+class="gallery-image"
+data-flex-grow="166"
+data-flex-basis="400px"
+&gt;
+&lt;/p&gt;
+&lt;h2 id="the-part-i-got-wrong-first"&gt;&lt;a href="#the-part-i-got-wrong-first" class="header-anchor"&gt;&lt;/a&gt;The part I got wrong first
+&lt;/h2&gt;&lt;p&gt;Correlation is the feature the whole project rests on, and my first version of
+it was quietly broken.&lt;/p&gt;
+&lt;p&gt;I grouped alerts by any shared entity (source IP, account, &lt;strong&gt;or host&lt;/strong&gt;)
+within a time window. Host seemed obviously useful: a Windows process event
+carries no client IP, so how else do you tie it back to the logon that spawned
+it?&lt;/p&gt;
+&lt;p&gt;The result was one &amp;ldquo;incident&amp;rdquo; spanning &lt;strong&gt;594 minutes and 33 alerts&lt;/strong&gt;, which had
+swept up an admin&amp;rsquo;s ordinary afternoon of &lt;code&gt;sudo&lt;/code&gt; commands along with the actual
+intrusion, because everything happened on the same two servers. Technically
+correct grouping. Completely useless as an investigation.&lt;/p&gt;
+&lt;p&gt;Dropping host as a linking key gave me a clean &lt;strong&gt;20-minute, 24-alert chain&lt;/strong&gt;
+with the unrelated password-spray sitting in its own separate incident, and
+the cross-log-source links still held, because the attacker&amp;rsquo;s IP ties the web
+exploitation to the SSH brute force, and the &lt;em&gt;account&lt;/em&gt; ties the Windows process
+events back to their logon.&lt;/p&gt;
+&lt;p&gt;The lesson I&amp;rsquo;ll keep: a correlation rule that groups more is not a correlation
+rule that works better.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://rizzykun.github.io/projects/loghunt/project__loghunt__02.png"
+width="1584"
+height="949"
+srcset="https://rizzykun.github.io/projects/loghunt/project__loghunt__02_hu_895f8f8af452fba8.png 480w, https://rizzykun.github.io/projects/loghunt/project__loghunt__02_hu_63004f0b3312684b.png 1024w, https://rizzykun.github.io/projects/loghunt/project__loghunt__02.png 1584w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="An incident, with its stages in the order they were observed"
+class="gallery-image"
+data-flex-grow="166"
+data-flex-basis="400px"
+&gt;
+&lt;/p&gt;
+&lt;h2 id="risk-scoring-you-can-argue-with"&gt;&lt;a href="#risk-scoring-you-can-argue-with" class="header-anchor"&gt;&lt;/a&gt;Risk scoring you can argue with
+&lt;/h2&gt;&lt;p&gt;Every score is &lt;code&gt;base severity + frequency + context + correlation&lt;/code&gt;, capped at
+100, and the breakdown is shown wherever the number is:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; 70 base severity (critical)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; 8 event frequency (30 events)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; 4 privileged account
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; 4 business-critical asset
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; 3 external source address
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; 10 part of a 7-stage attack chain
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; 4 chain spans multiple log sources
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -3 capped at the 100-point ceiling
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;---
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;100/100 CRITICAL
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;I found a genuine bug here by clicking through my own UI: the factors summed
+higher than the capped total, so the &amp;ldquo;why this score&amp;rdquo; table silently disagreed
+with the score above it. If you&amp;rsquo;re going to show your working, the working has
+to add up.&lt;/p&gt;
+&lt;p&gt;Correlation is a real feedback loop rather than decoration: alerts get scored,
+grouped into incidents, then &lt;strong&gt;re-scored&lt;/strong&gt; now that the chain is known. The same
+17-failure brute force scores lower on its own than it does when followed by a
+login and a privileged command. There&amp;rsquo;s a test that asserts exactly that.&lt;/p&gt;
+&lt;h2 id="proving-it-works"&gt;&lt;a href="#proving-it-works" class="header-anchor"&gt;&lt;/a&gt;Proving it works
+&lt;/h2&gt;&lt;p&gt;This is the part I care about most. A detection tool that only ever runs on
+data containing attacks is a tool nobody has measured.&lt;/p&gt;
+&lt;p&gt;So the generator writes &lt;strong&gt;two&lt;/strong&gt; datasets from one seed: an intrusion woven
+through a day of ordinary activity, and the &lt;em&gt;same&lt;/em&gt; background activity with no
+attack in it. Ground truth is written out beside the logs, so every alert can
+be checked instead of admired.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;attack dataset&lt;/th&gt;
+&lt;th&gt;clean baseline&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Events&lt;/td&gt;
+&lt;td&gt;9,779&lt;/td&gt;
+&lt;td&gt;9,669&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Alerts&lt;/td&gt;
+&lt;td&gt;43 (16 critical, 5 high)&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;18, all low/info, zero medium+&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Attack-only rules that fired&lt;/td&gt;
+&lt;td&gt;10 of 11&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;0 of 6&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Top incident&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;100/100 CRITICAL&lt;/strong&gt;: 24 alerts, 7 stages, 20 min, all 3 log sources&lt;/td&gt;
+&lt;td&gt;47/100 MEDIUM&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The second column is the one that matters. Detecting the attack is easy if you
+don&amp;rsquo;t care how much you shout on a quiet day, and the tests assert &lt;strong&gt;both&lt;/strong&gt;:
+detection on one dataset and silence on the other. Loosen a threshold and the
+suite fails.&lt;/p&gt;
+&lt;p&gt;The scripted intrusion runs from reconnaissance through to cleanup: 41 path
+probes, SQL injection and traversal attempts, 17 failed SSH passwords for
+&lt;code&gt;admin&lt;/code&gt;, the password landing one second after the last failure, &lt;code&gt;/etc/shadow&lt;/code&gt;
+read via sudo, a UID 0 account created, then a jump to the domain controller:
+RDP logon, encoded PowerShell download cradle, &lt;code&gt;certutil&lt;/code&gt; transfer, SAM hive
+export. At the end, a new account is added to Administrators and the security
+audit log is cleared.&lt;/p&gt;
+&lt;p&gt;LogHunt reconstructs all eight stages as a single incident.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://rizzykun.github.io/projects/loghunt/project__loghunt__03.png"
+width="1584"
+height="949"
+srcset="https://rizzykun.github.io/projects/loghunt/project__loghunt__03_hu_a4e0fcd3172c494d.png 480w, https://rizzykun.github.io/projects/loghunt/project__loghunt__03_hu_e2d2bb52fbfde750.png 1024w, https://rizzykun.github.io/projects/loghunt/project__loghunt__03.png 1584w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="Pivoting on the attacker’s address"
+class="gallery-image"
+data-flex-grow="166"
+data-flex-basis="400px"
+&gt;
+&lt;/p&gt;
+&lt;h2 id="mitre-attck-only-where-its-earned"&gt;&lt;a href="#mitre-attck-only-where-its-earned" class="header-anchor"&gt;&lt;/a&gt;MITRE ATT&amp;amp;CK, only where it&amp;rsquo;s earned
+&lt;/h2&gt;&lt;p&gt;22 techniques come out of the sample scenario. I only mapped a technique where
+log evidence actually supports it. It&amp;rsquo;s easy to inflate a coverage chart by
+attaching techniques a rule can&amp;rsquo;t really prove, and it makes investigations
+worse while making the screenshot look better.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://rizzykun.github.io/projects/loghunt/project__loghunt__04.png"
+width="1584"
+height="949"
+srcset="https://rizzykun.github.io/projects/loghunt/project__loghunt__04_hu_9ad86182b8424719.png 480w, https://rizzykun.github.io/projects/loghunt/project__loghunt__04_hu_8bd72ada0eca241.png 1024w, https://rizzykun.github.io/projects/loghunt/project__loghunt__04.png 1584w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="Technique and tactic coverage from one dataset"
+class="gallery-image"
+data-flex-grow="166"
+data-flex-basis="400px"
+&gt;
+&lt;/p&gt;
+&lt;h2 id="what-it-cant-do"&gt;&lt;a href="#what-it-cant-do" class="header-anchor"&gt;&lt;/a&gt;What it can&amp;rsquo;t do
+&lt;/h2&gt;&lt;p&gt;Written down properly in &lt;a class="link" href="https://github.com/Rizzykun/LogHunt" target="_blank" rel="noopener"
+&gt;the repo&lt;/a&gt;, because limitations you haven&amp;rsquo;t stated read
+like limitations you haven&amp;rsquo;t found:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Detection is threshold and signature based. &lt;strong&gt;No ML.&lt;/strong&gt; A patient attacker who
+stays under the thresholds goes unnoticed.&lt;/li&gt;
+&lt;li&gt;A signature match proves an &lt;em&gt;attempt&lt;/em&gt;. Confirming the SQL injection worked
+needs the application and database logs.&lt;/li&gt;
+&lt;li&gt;Correlation groups on IP and account. Change both between stages and the
+chain breaks; share a NAT address and unrelated activity merges.&lt;/li&gt;
+&lt;li&gt;A &lt;code&gt;sudo&lt;/code&gt; line in &lt;code&gt;auth.log&lt;/code&gt; carries no client IP, so on the IP page an
+attacker shows 0 privileged actions even though the alerts for those actions
+are listed directly below it. Inferring the session IP is possible but
+guesses wrong when sessions overlap, so I left it out rather than fake the
+attribution.&lt;/li&gt;
+&lt;li&gt;The sample data is synthetic. It measures the rules against a known scenario,
+not against real-world traffic.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Next on the list: &lt;code&gt;.evtx&lt;/code&gt; and Sysmon parsing, Linux session reconstruction so
+sudo inherits its session&amp;rsquo;s source address, and Sigma rule import. The engine
+already separates rule logic from the schema, so that one should slot in.&lt;/p&gt;
+&lt;h2 id="why-this-one-next-to-the-fyp"&gt;&lt;a href="#why-this-one-next-to-the-fyp" class="header-anchor"&gt;&lt;/a&gt;Why this one, next to the FYP
+&lt;/h2&gt;&lt;p&gt;My &lt;a class="link" href="https://rizzykun.github.io/projects/idps-web-servers/" &gt;Final Year Project&lt;/a&gt; is a context-aware IDPS.
+It detects and prevents web attacks as they happen. LogHunt is the other half
+of that story: investigating the evidence an attack leaves behind.&lt;/p&gt;
+&lt;p&gt;One stops the request. The other reconstructs what the request was part of. I
+wanted both sides.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Built in Python with pandas, Streamlit and Plotly. 80 tests, including
+end-to-end tests against ground truth.&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

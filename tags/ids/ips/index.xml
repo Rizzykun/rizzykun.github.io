@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>IDS/IPS on Rizzykun</title><link>https://rizzykun.github.io/tags/ids/ips/</link><description>Recent content in IDS/IPS on Rizzykun</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://rizzykun.github.io/tags/ids/ips/index.xml" rel="self" type="application/rss+xml"/><item><title>Context-Aware IDPS for Web Servers</title><link>https://rizzykun.github.io/projects/idps-web-servers/</link><pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate><guid>https://rizzykun.github.io/projects/idps-web-servers/</guid><description>&lt;img src="https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__dashboard-overview.png" alt="Featured image of post Context-Aware IDPS for Web Servers" /&gt;&lt;p&gt;&lt;strong&gt;CAIDPS (Automated Context-Aware Intrusion Detection and Prevention System for
+Web Servers)&lt;/strong&gt; is my Final Year Project at IIUM, built with Mohammad Danish Hakim
+bin Mohd Nasir.&lt;/p&gt;
+&lt;p&gt;It sits in front of a web application, checks every request, and stops attacks
+before they reach the application. Then it shows the analyst &lt;strong&gt;the line of code the
+attack was aiming at&lt;/strong&gt;.&lt;/p&gt;
+&lt;h2 id="the-problem"&gt;&lt;a href="#the-problem" class="header-anchor"&gt;&lt;/a&gt;The problem
+&lt;/h2&gt;&lt;p&gt;Take this string: &lt;code&gt;' OR 1=1 --&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;In a login form that builds a raw SQL query, it can open someone&amp;rsquo;s account. In a
+forum post about SQL injection, it is just text. A firewall that only matches
+patterns cannot tell the difference, so it either misses attacks or raises false
+alarms. It also forgets each request as soon as it is checked, and it never tells the
+analyst if the application was really vulnerable.&lt;/p&gt;
+&lt;h2 id="how-it-works"&gt;&lt;a href="#how-it-works" class="header-anchor"&gt;&lt;/a&gt;How it works
+&lt;/h2&gt;&lt;p&gt;&lt;img src="https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__architecture.png"
+width="1600"
+height="659"
+srcset="https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__architecture_hu_f40d1ef4195de170.png 480w, https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__architecture_hu_b2a24a63909a6c54.png 1024w, https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__architecture.png 1600w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="How a request moves through CAIDPS"
+class="gallery-image"
+data-flex-grow="242"
+data-flex-basis="582px"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;Every request goes through a reverse proxy. The proxy decodes it, splits it into
+fields, and collects four kinds of evidence for each field:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Rules:&lt;/strong&gt; does the value match a known attack pattern?&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Grammar:&lt;/strong&gt; would the value break out of the code it is sent to, such as a SQL
+query or a shell command?&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Profiles:&lt;/strong&gt; does it look like what this field normally contains?&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Models:&lt;/strong&gt; do two language models, a character model and a DistilBERT model,
+think it is an attack?&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;A source code scanner reads the protected application and maps which field reaches
+which dangerous function. A small scoring model then combines the evidence, and the
+request is allowed, flagged or blocked.&lt;/p&gt;
+&lt;p&gt;It also &lt;strong&gt;remembers attackers&lt;/strong&gt;. A repeat attacker is first rate-limited, then blocked
+for 1 hour, 6 hours, 24 hours or 7 days. Once an IP is blocked, even its harmless
+requests get a 403, while other visitors still reach the site. An analyst can
+undo any block.&lt;/p&gt;
+&lt;h2 id="from-an-alert-to-the-line-of-code"&gt;&lt;a href="#from-an-alert-to-the-line-of-code" class="header-anchor"&gt;&lt;/a&gt;From an alert to the line of code
+&lt;/h2&gt;&lt;p&gt;&lt;img src="https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__alert-decision.png"
+width="1600"
+height="1000"
+srcset="https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__alert-decision_hu_f8c034da280c691c.png 480w, https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__alert-decision_hu_86f63e5763b7b2dd.png 1024w, https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__alert-decision.png 1600w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="Alert page for a blocked SQL injection, with the vulnerable line on the right"
+class="gallery-image"
+data-flex-grow="160"
+data-flex-basis="384px"
+&gt;
+&lt;/p&gt;
+&lt;p&gt;This is a SQL injection against the login form of OWASP Juice Shop. The left side
+explains why it was blocked. The right side points to the vulnerable query at
+&lt;code&gt;routes/login.ts&lt;/code&gt;, line 34.&lt;/p&gt;
+&lt;p&gt;The dashboard also groups alerts into incidents, maps attacks to MITRE ATT&amp;amp;CK, and
+keeps a log of all traffic so an analyst can mark attacks the system missed.&lt;/p&gt;
+&lt;h2 id="how-we-tested-it"&gt;&lt;a href="#how-we-tested-it" class="header-anchor"&gt;&lt;/a&gt;How we tested it
+&lt;/h2&gt;&lt;p&gt;It is easy to get a good score by tuning a detector on its own test data. To avoid
+that, we fixed the pass rules before each round, opened the test data once, and
+never used it again.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Our first two sealed rounds failed.&lt;/strong&gt; One raised too many false alarms, and both
+got harmless inputs wrong that the older detector had handled correctly. We fixed the
+causes and made new test data each time. The next two rounds passed.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;Round 3 (g8)&lt;/th&gt;
+&lt;th&gt;Round 4 (g9)&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;False alarms on normal requests&lt;/td&gt;
+&lt;td&gt;0 of 3,256&lt;/td&gt;
+&lt;td&gt;0 of 3,180&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Normal requests blocked&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Attacks caught, without source code&lt;/td&gt;
+&lt;td&gt;66.24%&lt;/td&gt;
+&lt;td&gt;50.81%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Attacks caught, with source code&lt;/td&gt;
+&lt;td&gt;69.01%&lt;/td&gt;
+&lt;td&gt;47.73%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Rewritten attacks that got past, without source code&lt;/td&gt;
+&lt;td&gt;1.01%&lt;/td&gt;
+&lt;td&gt;2.45%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Time to check a request, without source code (95th percentile)&lt;/td&gt;
+&lt;td&gt;19.5 ms&lt;/td&gt;
+&lt;td&gt;39.2 ms&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Round 4 looks worse because its attacks were harder: we removed every attack form used
+in earlier rounds. On the same round 4 attacks, the new version still caught 2.17
+percentage points more than the one before it. It also blocked all 14 exploits that
+we had confirmed working on running test applications. Everything ran on a laptop CPU, with no GPU.&lt;/p&gt;
+&lt;h2 id="what-it-cant-do-yet"&gt;&lt;a href="#what-it-cant-do-yet" class="header-anchor"&gt;&lt;/a&gt;What it can&amp;rsquo;t do yet
+&lt;/h2&gt;&lt;p&gt;&lt;img src="https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__detection-by-class.png"
+width="1600"
+height="821"
+srcset="https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__detection-by-class_hu_f011691ebb2b89f8.png 480w, https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__detection-by-class_hu_c65914f85e1a70c.png 1024w, https://rizzykun.github.io/projects/idps-web-servers/project__fyp2-idps__detection-by-class.png 1600w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="Attacks caught by type in round 4"
+class="gallery-image"
+data-flex-grow="194"
+data-flex-basis="467px"
+&gt;
+&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Two attack types are weak.&lt;/strong&gt; It caught 97% of SQL injection and 89.9% of XSS, but
+only 17.5% of path traversal and 2.3% of command injection.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The normal traffic was not from real users.&lt;/strong&gt; We crawled it from eight test
+applications, so zero false alarms there does not prove zero in production.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Some attacks don&amp;rsquo;t show in the content&lt;/strong&gt;, such as a JWT with its signature removed.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The scanner stays inside one function.&lt;/strong&gt; It does not follow a value across files.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;We tested one request at a time&lt;/strong&gt;, not many users at once.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Next steps would be running it silently beside a real website, following values
+across files, and sending alerts to a SIEM.&lt;/p&gt;
+&lt;h2 id="what-i-learned"&gt;&lt;a href="#what-i-learned" class="header-anchor"&gt;&lt;/a&gt;What I learned
+&lt;/h2&gt;&lt;p&gt;FYP 1 was mostly research, and its dashboard ran on generated alerts. In FYP 2 we
+replaced those with real detection. The biggest lesson was that &lt;strong&gt;context helped more
+than a bigger model&lt;/strong&gt;. What fixed our failed rounds was stricter rules about what
+counts as evidence.&lt;/p&gt;
+&lt;h2 id="built-with"&gt;&lt;a href="#built-with" class="header-anchor"&gt;&lt;/a&gt;Built with
+&lt;/h2&gt;&lt;p&gt;Python, FastAPI, PostgreSQL, Redis, DistilBERT on ONNX Runtime, React, TypeScript and
+Docker.&lt;/p&gt;
+&lt;h2 id="recognition"&gt;&lt;a href="#recognition" class="header-anchor"&gt;&lt;/a&gt;Recognition
+&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Silver Award&lt;/strong&gt; at the FYP 1 project evaluation, 3–4 June 2026.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://rizzykun.github.io/projects/idps-web-servers/project__fyp1-idps__02.jpg"
+width="960"
+height="1280"
+srcset="https://rizzykun.github.io/projects/idps-web-servers/project__fyp1-idps__02_hu_a91c99c7ba595a54.jpg 480w, https://rizzykun.github.io/projects/idps-web-servers/project__fyp1-idps__02.jpg 960w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="Poster board with the live monitors"
+class="gallery-image"
+data-flex-grow="75"
+data-flex-basis="180px"
+&gt;
+&lt;img src="https://rizzykun.github.io/projects/idps-web-servers/project__fyp1-idps__01.jpg"
+width="960"
+height="1280"
+srcset="https://rizzykun.github.io/projects/idps-web-servers/project__fyp1-idps__01_hu_aad7989d459809fe.jpg 480w, https://rizzykun.github.io/projects/idps-web-servers/project__fyp1-idps__01.jpg 960w" sizes="(min-width: 1024px) 800px, 100vw"
+loading="lazy"
+decoding="async"
+alt="At the FYP poster and demo setup"
+class="gallery-image"
+data-flex-grow="75"
+data-flex-basis="180px"
+&gt;
+&lt;/p&gt;</description></item></channel></rss>
