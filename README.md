@@ -11,7 +11,9 @@ cybersecurity.
 |---|---|
 | [Writeups](https://rizzykun.github.io/writeups/) | CTF solutions, mostly forensics and OSINT, published after each CTF ends |
 | [Projects](https://rizzykun.github.io/projects/) | Longer builds, including [LogHunt](https://github.com/Rizzykun/LogHunt) and a context-aware IDPS for web servers |
-| [Track Record](https://rizzykun.github.io/timeline/) | Competitions and results, certifications, talks and community work |
+| [Track Record](https://rizzykun.github.io/timeline/) | Competitions and results, certifications and training |
+| [Publications](https://rizzykun.github.io/publications/) | Published papers |
+| [Talks & Community](https://rizzykun.github.io/talks/) | Talks, challenge writing and community events |
 | [Toolbox](https://rizzykun.github.io/toolbox/) | The tools used across the write-ups |
 | [About](https://rizzykun.github.io/about/) | Who runs the site and why |
 
@@ -42,7 +44,7 @@ Then open <http://localhost:1313>.
 ```
 content/writeups/   CTF write-ups, one folder per challenge (page bundles with images)
 content/projects/   project pages
-content/page/       About, Track Record, Toolbox and Search
+content/page/       About, Track Record, Publications, Talks & Community, Toolbox and Search
 config/_default/    site configuration (menus, theme parameters, licence)
 assets/  static/    images, styles and files served as-is
 ```

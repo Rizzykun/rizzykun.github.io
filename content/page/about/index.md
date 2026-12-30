@@ -35,8 +35,9 @@ I have taken part in 15+ competitions since April 2025. In 2026 I won two
 championships, at **iHack 2026** and **NEXSEC 2026**. I have also reached the
 finals of NEXSEC 2025, iGOH, IBOH and Siber Siaga.
 
-See the full record, with results, training and talks, on the
-[Track Record](/timeline/) page.
+See the full record on the [Track Record](/timeline/) page. My published paper is under
+[Publications](/publications/), and my talks and events are under
+[Talks & Community](/talks/).
 
 ## What I build
 

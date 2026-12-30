@@ -205,6 +205,24 @@ body {
 }
 
 /* Navigation reads like a file listing. */
+/* Shrink the menu gaps on short screens so all ten items fit without scrolling. */
+@media (min-width: 768px) {
+    .left-sidebar #main-menu {
+        gap: clamp(4px, calc((100vh - 675px) / 9.5), 30px);
+    }
+}
+
+@media (min-width: 768px) and (max-height: 720px) {
+    .left-sidebar.sidebar header .site-avatar {
+        width: 60px;
+        height: 60px;
+
+        .emoji {
+            display: none;
+        }
+    }
+}
+
 .menu {
     li a {
         font-family: var(--mono-font-family);
