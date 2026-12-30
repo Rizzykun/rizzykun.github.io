@@ -53,8 +53,8 @@ Covered by Bernama:
 ![NEXSEC 2026 prize-giving: Perisai+ holding the RM3,000 winner's board. Photo: Aizat Zainal / MalaysiaGazette](competition__nexsec-2026__01.webp)
 ![Perisai+ speaking to the press after the win. Photo: Aizat Zainal / MalaysiaGazette](competition__nexsec-2026__02.webp)
 
-*Photos: Aizat Zainal / [MalaysiaGazette](https://malaysiagazette.com/), from
-"NEXSEC2026: UIAM juara CTF, tebus kekalahan edisi lalu".*
+*Photos: Aizat Zainal / MalaysiaGazette, from
+["NEXSEC2026: UIAM juara CTF, tebus kekalahan edisi lalu"](https://malaysiagazette.com/2026/11/26/nexsec2026-uiam-juara-ctf-tebus-kekalahan-edisi-lalu/).*
 
 ### iHack 2026: Capture The Flag (Attack & Defense)
 
