@@ -24,7 +24,7 @@ sides of security: how an attack works, and how to detect it.
 ## Looking for an internship
 
 I'm looking for a **6-month cybersecurity internship from 22 February to
-22 August 2027**, in Kuala Lumpur or Selangor. I'm open to any security role,
+20 August 2027**, in Kuala Lumpur or Selangor. I'm open to any security role,
 including SOC, threat detection, digital forensics and penetration testing.
 
 The best way to reach me is [LinkedIn](https://www.linkedin.com/in/muhammad-afiq-danial-bin-mohd-bacho-01b177271/).
