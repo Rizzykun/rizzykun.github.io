@@ -9,7 +9,7 @@ cybersecurity.
 
 | Section | What it holds |
 |---|---|
-| [Writeups](https://rizzykun.github.io/writeups/) | CTF solutions, mostly forensics and OSINT, published after each CTF ends |
+| [Writeups](https://rizzykun.github.io/writeups/) | CTF solutions, mostly forensics, published after each CTF ends |
 | [Projects](https://rizzykun.github.io/projects/) | Longer builds, including [LogHunt](https://github.com/Rizzykun/LogHunt) and a context-aware IDPS for web servers |
 | [Track Record](https://rizzykun.github.io/timeline/) | Competitions and results, certifications and training |
 | [Publications](https://rizzykun.github.io/publications/) | Published papers |
