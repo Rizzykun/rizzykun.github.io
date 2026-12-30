@@ -50,7 +50,7 @@ See the full record on the [Track Record](/timeline/) page. My published paper i
 
 ## What's on this site
 
-- [Writeups](/writeups/) of CTF challenges, mostly forensics and OSINT
+- [Writeups](/writeups/) of CTF challenges, mostly forensics
 - [Projects](/projects/) I have built
 - The [tools](/toolbox/) I use most
 
