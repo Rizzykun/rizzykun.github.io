@@ -126,4 +126,3 @@ Docker.
 
 ![Poster board with the live monitors](project__fyp1-idps__02.jpg)
 ![At the FYP poster and demo setup](project__fyp1-idps__01.jpg)
-![With our supervisor and teammates](project__fyp1-idps__03.jpg)
