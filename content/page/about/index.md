@@ -45,7 +45,8 @@ See the full record on the [Track Record](/timeline/) page. My published paper i
   web server logs into scored incidents and an investigation report.
   [Source code on GitHub](https://github.com/Rizzykun/LogHunt).
 - [Context-Aware IDPS for Web Servers](/projects/idps-web-servers/): my Final
-  Year Project, which won a Silver Award at the FYP 1 evaluation.
+  Year Project, a proxy that blocks web attacks and shows the line of code they were
+  aiming at. It won a Silver Award at the FYP 1 evaluation.
 
 ## What's on this site
 
