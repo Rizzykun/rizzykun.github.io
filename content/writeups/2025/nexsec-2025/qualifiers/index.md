@@ -496,10 +496,3 @@ Flag: `NEXSEC25{Documents.zip}`
 - **Look for what is the wrong size.** A 20 KB metadata file gave away the hidden malware.
 - **You don't always need to decompile.** Function names and constants were enough to
   understand the ransomware and get the document back.
-
----
-
-*Adapted from the
-[PERISAI Beta team writeup](https://ctf.danplace.tech/posts/nexsec-2025-qualifiers/) by
-Jerit3787, Mynz and mont3r, licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I shortened and reworded my parts.*
